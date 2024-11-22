@@ -1,0 +1,8 @@
+---
+features:
+  - |
+    Adds support for the network interface ``type`` property in host network
+    interface configuration. This allows you to configure Infiniband
+    interfaces by setting ``type: infiniband``. This is currently supported
+    on Red Hat family hosts. On Ubuntu (``systemd-networkd``), setting
+    ``type: infiniband`` is unnecessary.

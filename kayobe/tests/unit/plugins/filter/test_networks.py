@@ -369,3 +369,14 @@ class TestNetworks(BaseNetworksTest):
                               "net1_neutron_network_name": "example-net"})
         name = networks.net_neutron_network_name(self.context, "net1")
         self.assertEqual("example-net", name)
+
+    def test_net_interface_obj_with_type(self):
+        self._update_context({
+            "net1_type": "infiniband",
+        })
+        interface = networks.net_interface_obj(self.context, "net1")
+        self.assertEqual("infiniband", interface["type"])
+
+    def test_net_interface_obj_without_type(self):
+        interface = networks.net_interface_obj(self.context, "net1")
+        self.assertNotIn("type", interface)
