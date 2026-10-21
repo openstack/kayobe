@@ -12,7 +12,7 @@ compute_bootstrap_user: "{{ os_distribution }}"
 # List of networks to which compute nodes are attached.
 compute_network_interfaces: >
   {{ (compute_default_network_interfaces +
-      compute_extra_network_interfaces) | select | unique | list }}
+      network_interfaces_extra) | select | unique | list }}
 
 # List of default networks to which compute nodes are attached.
 compute_default_network_interfaces: "{{ network_interfaces_default }}"

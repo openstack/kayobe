@@ -117,6 +117,14 @@
 # List of default networks to which nodes are attached.
 #network_interfaces_default:
 
+# List of groups and the extra networks to which hosts in each group are
+# attached. Hosts in more than one group are attached to the extra networks of
+# each of their groups.
+#network_interfaces_extra_groups:
+
+# List of extra networks to which nodes are attached.
+#network_interfaces_extra:
+
 ###############################################################################
 # Network definitions.
 

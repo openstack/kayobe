@@ -987,7 +987,8 @@ load balancer hosts:
 
 To attach a single group to an extra network without changing a role's
 mapping, set that group's ``<group>_extra_network_interfaces`` variable
-instead.
+instead. A host in more than one group is attached to the extra networks of
+each of its groups.
 
 Overcloud Admin Network
 -----------------------

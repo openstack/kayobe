@@ -31,7 +31,7 @@ controller_network_group: network
 # List of networks to which controller nodes are attached.
 controller_network_interfaces: >
   {{ (controller_default_network_interfaces +
-      controller_extra_network_interfaces) | select | unique | list }}
+      network_interfaces_extra) | select | unique | list }}
 
 # List of default networks to which controller nodes are attached.
 controller_default_network_interfaces: "{{ network_interfaces_default }}"
