@@ -6,3 +6,10 @@ features:
     Kolla Ansible matches ``kolla_ansible_source_version`` before Kolla
     Ansible configuration is generated. This is only applicable when
     ``kolla_ansible_ctl_install_type`` is ``source``.
+upgrade:
+  - |
+    When ``kolla_ansible_ctl_install_type`` is ``source`` (the default),
+    commands that generate Kolla Ansible configuration now fail if the
+    installed Kolla Ansible does not match ``kolla_ansible_source_version``.
+    To fix this, run ``kayobe control host upgrade``. To disable the check, set
+    ``kolla_ansible_version_check_enabled`` to ``false``.

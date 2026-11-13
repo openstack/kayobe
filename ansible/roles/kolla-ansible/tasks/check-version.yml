@@ -5,6 +5,22 @@
     - kolla_ansible_ctl_install_type == 'source'
   check_mode: false
   block:
+    - name: Check Kolla-Ansible source code checkout exists
+      ansible.builtin.stat:
+        path: "{{ kolla_ansible_source_path }}/.git"
+        get_checksum: false
+        mime: false
+      register: kolla_ansible_source_git
+
+    - name: Fail if Kolla-Ansible source code checkout does not exist
+      ansible.builtin.fail:
+        msg: |
+          Kolla Ansible source code checkout not found at
+          {{ kolla_ansible_source_path }}.
+
+          Run: kayobe control host bootstrap (or kayobe control host upgrade)
+      when: not kolla_ansible_source_git.stat.exists
+
     - name: Get current Kolla-Ansible tag
       ansible.builtin.command:
         cmd: git describe --tags --always --dirty
@@ -35,7 +51,7 @@
         kolla_ansible_venv_interpreter: >-
           {{ (kolla_ansible_venv ~ '/bin/python')
              if kolla_ansible_venv is not none
-             else kolla_ansible_venv_python }}
+             else ansible_facts.python.executable }}
       ansible.builtin.command:
         argv:
           - "{{ kolla_ansible_venv_interpreter }}"
