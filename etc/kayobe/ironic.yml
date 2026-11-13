@@ -91,13 +91,19 @@
 # vendor_interface field set.
 #kolla_ironic_default_vendor_interface:
 
-# Name of the Neutron network to use for cleaning.
+# Name of the Neutron network to use for cleaning. Default is the
+# neutron_network_name attribute of the cleaning network. Setting this
+# variable takes precedence over the neutron_network_name network attribute.
 #kolla_ironic_cleaning_network:
 
-# Name of the Neutron network to use for inspection.
+# Name of the Neutron network to use for inspection. Default is the
+# neutron_network_name attribute of the inspection network. Setting this
+# variable takes precedence over the neutron_network_name network attribute.
 #kolla_ironic_inspection_network:
 
-# Name of the Neutron network to use for provisioning.
+# Name of the Neutron network to use for provisioning. Default is the
+# neutron_network_name attribute of the provisioning network. Setting this
+# variable takes precedence over the neutron_network_name network attribute.
 #kolla_ironic_provisioning_network:
 
 # Address of the Ironic Python Agent (IPA) NTP server. The default value maps

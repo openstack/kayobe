@@ -330,3 +330,42 @@ class TestNetworks(BaseNetworksTest):
                               "role1_net_required": True})
         interfaces = networks.net_default_interfaces(self.context, role_names)
         self.assertEqual([], interfaces)
+
+    def test_neutron_network_name(self):
+        self._update_context({"net1_neutron_network_name": "example-net"})
+        name = networks.net_neutron_network_name(self.context, "net1")
+        self.assertEqual("example-net", name)
+
+    def test_neutron_network_name_unset(self):
+        name = networks.net_neutron_network_name(self.context, "net1")
+        self.assertIsNone(name)
+
+    def test_neutron_network_name_default(self):
+        self._update_context({"provision_wl_net_name": "net1",
+                              "cleaning_net_name": "net2",
+                              "inspection_net_name": "net3"})
+        for net, expected in [("net1", "provision-net"),
+                              ("net2", "cleaning-net"),
+                              ("net3", "inspection-net")]:
+            name = networks.net_neutron_network_name(self.context, net)
+            self.assertEqual(expected, name)
+
+    def test_neutron_network_name_default_shared_provision(self):
+        self._update_context({"provision_wl_net_name": "net1",
+                              "cleaning_net_name": "net1",
+                              "inspection_net_name": "net1"})
+        name = networks.net_neutron_network_name(self.context, "net1")
+        self.assertEqual("provision-net", name)
+
+    def test_neutron_network_name_default_shared_cleaning(self):
+        self._update_context({"provision_wl_net_name": "net1",
+                              "cleaning_net_name": "net2",
+                              "inspection_net_name": "net2"})
+        name = networks.net_neutron_network_name(self.context, "net2")
+        self.assertEqual("cleaning-net", name)
+
+    def test_neutron_network_name_attribute_overrides_default(self):
+        self._update_context({"provision_wl_net_name": "net1",
+                              "net1_neutron_network_name": "example-net"})
+        name = networks.net_neutron_network_name(self.context, "net1")
+        self.assertEqual("example-net", name)

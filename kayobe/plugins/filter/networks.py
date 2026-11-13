@@ -294,6 +294,32 @@ def net_neutron_allocation_pool_end(context, name, inventory_hostname=None):
 
 net_neutron_gateway = _make_attr_filter('neutron_gateway')
 
+# Default Neutron network names for bare metal workload networks, in order of
+# priority. A network that fulfils more than one role takes the name of the
+# first matching role.
+_DEFAULT_NEUTRON_NETWORK_NAMES = [
+    ('provision_wl_net_name', 'provision-net'),
+    ('cleaning_net_name', 'cleaning-net'),
+    ('inspection_net_name', 'inspection-net'),
+]
+
+
+@jinja2.pass_context
+def net_neutron_network_name(context, name, inventory_hostname=None):
+    """Return the name of the Neutron network registered for a network.
+
+    If the network's neutron_network_name attribute is not set, the default
+    is based on the bare metal workload role of the network.
+    """
+    neutron_name = net_attr(context, name, 'neutron_network_name',
+                            inventory_hostname)
+    if neutron_name:
+        return neutron_name
+    for role_var, default in _DEFAULT_NEUTRON_NETWORK_NAMES:
+        if utils.get_hostvar(context, role_var, inventory_hostname) == name:
+            return default
+    return None
+
 
 @jinja2.pass_context
 def net_vlan(context, name, inventory_hostname=None):
@@ -886,6 +912,7 @@ def get_filters():
         'net_neutron_allocation_pool_end': net_neutron_allocation_pool_end,
         'net_neutron_dns_servers': net_neutron_dns_servers,
         'net_neutron_gateway': net_neutron_gateway,
+        'net_neutron_network_name': net_neutron_network_name,
         'net_vlan': net_vlan,
         'net_mtu': net_mtu,
         'net_macaddress': net_macaddress,
