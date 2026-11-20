@@ -1,7 +1,7 @@
 ---
 # This playbook will ensure that all baremetal compute nodes in the overcloud
-# ironic inventory are available. Supported initial states include 'enroll' and
-# 'manageable'.
+# ironic inventory are available. Nodes not in the 'manageable' state are
+# skipped.
 
 # We install openstacksdk in a virtualenv on one of the controllers, and delegate to
 # it when executing the stackhpc.os-ironic-state role.
@@ -33,6 +33,21 @@
     # Time to wait for state transition to complete, if baremetal_compute_wait
     # is True.
     baremetal_compute_timeout: 1200
+    controller_host: "{{ groups['controllers'][0] }}"
+  pre_tasks:
+    - name: Get baremetal node from Ironic
+      openstack.cloud.baremetal_node_info:
+        auth_type: "{{ openstack_auth_type }}"
+        auth: "{{ openstack_auth }}"
+        ca_cert: "{{ openstack_cacert | default(omit, true) }}"
+        interface: "{{ openstack_interface | default(omit, true) }}"
+        name: "{{ inventory_hostname }}"
+      register: baremetal_compute_provide_info
+      delegate_to: "{{ controller_host }}"
+      vars:
+        # NOTE: Without this, the controller's ansible_host variable will not
+        # be respected when using delegate_to.
+        ansible_host: "{{ hostvars[controller_host].ansible_host | default(controller_host) }}"
   roles:
     - role: stackhpc.os-ironic-state
       os_ironic_state_auth_type: "{{ openstack_auth_type }}"
@@ -44,3 +59,6 @@
       os_ironic_state_wait: "{{ baremetal_compute_wait }}"
       os_ironic_state_timeout: "{{ baremetal_compute_timeout }}"
       os_ironic_state_delegate_to: "{{ groups['controllers'][0] }}"
+      when: >-
+        (baremetal_compute_provide_info.nodes | first | default({})).provision_state |
+        default(none) == 'manageable'

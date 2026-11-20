@@ -1,0 +1,6 @@
+---
+upgrade:
+  - |
+    Rather than failing, kayobe baremetal node inspect / provide
+    now skip nodes in states that aren't supported. This is useful
+    when processing large batches of baremetal nodes.
