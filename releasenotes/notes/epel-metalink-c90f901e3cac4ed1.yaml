@@ -1,0 +1,21 @@
+---
+upgrade:
+  - |
+    The default value of ``dnf_epel_mirror_host`` has changed from
+    ``download.fedoraproject.org`` to unset. When unset, the EPEL repositories
+    are configured with the Fedora metalink rather than a ``baseurl``, which
+    requires HTTPS access to ``mirrors.fedoraproject.org``. Previously, plain
+    HTTP access to ``download.fedoraproject.org`` and the mirrors it redirects
+    to was used. This applies when ``dnf_use_local_mirror`` and
+    ``dnf_install_epel`` are ``true``. If ``dnf_epel_mirror_host`` has been
+    explicitly set to ``download.fedoraproject.org``, consider unsetting it to
+    benefit from the metalink.
+fixes:
+  - |
+    Fixes intermittent ``Cannot download, all mirrors were already tried
+    without success`` errors when using the default EPEL mirror,
+    ``download.fedoraproject.org``. It redirects each request to a random
+    public mirror, which may not be fully synchronised. The EPEL repositories
+    now use the Fedora metalink by default, which lets DNF validate metadata
+    and fail over between mirrors. The DNF cache update tasks used with
+    ``dnf_use_local_mirror`` are now also retried on failure.
