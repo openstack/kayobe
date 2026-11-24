@@ -867,6 +867,13 @@ which files are supported.
    ``watcher/*``                   Extended Watcher configuration.
    =============================== =======================================================
 
+If a file is empty, or contains only blank lines and comments (lines starting
+with ``#``), after templating or merging, it is not written to
+``$KOLLA_CONFIG_PATH/config``, and any existing copy of the file there is
+removed. This prevents an empty file from replacing a configuration file
+provided by Kolla Ansible. Files processed using the ``copy`` strategy are
+always written.
+
 Configuring an OpenStack Component
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 

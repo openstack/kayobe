@@ -29,6 +29,8 @@ from ansible.plugins import action
 
 from ansible.template import trust_as_template
 
+from kayobe.plugins.action import empty_config
+
 DOCUMENTATION = '''
 ---
 module: merge_yaml
@@ -69,6 +71,13 @@ options:
     default: None
     required: False
     type: int
+  remove_if_empty:
+    description:
+      - If the merged document is empty, do not write it, and remove any
+        existing file at the destination.
+    default: False
+    required: False
+    type: bool
 author: Sean Mooney
 '''
 
@@ -133,6 +142,7 @@ class ActionModule(action.ActionBase):
         sources = self._task.args.get('sources', None)
         extend_lists = self._task.args.get('extend_lists', False)
         yaml_width = self._task.args.get('yaml_width', None)
+        remove_if_empty = empty_config.get_remove_if_empty(self._task.args)
         if not isinstance(sources, list):
             sources = [sources]
         for source in sources:
@@ -141,6 +151,11 @@ class ActionModule(action.ActionBase):
 
         # restore original vars
         self._templar.available_variables = old_vars
+
+        if remove_if_empty and not output:
+            dest = self._task.args.get('dest')
+            result.update(empty_config.remove_dest(self, dest, task_vars))
+            return result
 
         local_tempdir = tempfile.mkdtemp(dir=constants.DEFAULT_LOCAL_TMP)
 
@@ -154,6 +169,7 @@ class ActionModule(action.ActionBase):
             new_task.args.pop('sources', None)
             new_task.args.pop('extend_lists', None)
             new_task.args.pop('yaml_width', None)
+            new_task.args.pop(empty_config.ARG, None)
             new_task.args.update(
                 dict(
                     src=result_file

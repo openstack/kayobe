@@ -50,3 +50,15 @@ testinfra_hosts = testinfra.utils.ansible_runner.AnsibleRunner(
 def test_service_config_directory_absent(host, path):
     path = os.path.join('/etc/kolla/config', path)
     utils.test_path_absent(host, path)
+
+
+@pytest.mark.parametrize(
+    'path',
+    ['global.conf',
+     'multipath.conf',
+     'nova.conf'])
+def test_empty_config_file_absent(host, path):
+    # These role templates render to only comments when no extra
+    # configuration is provided, so should not be generated.
+    path = os.path.join('/etc/kolla/config', path)
+    utils.test_path_absent(host, path)

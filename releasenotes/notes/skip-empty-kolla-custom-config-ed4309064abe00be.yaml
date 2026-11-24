@@ -1,0 +1,13 @@
+---
+upgrade:
+  - |
+    Kolla Ansible custom configuration files in ``$KOLLA_CONFIG_PATH/config``
+    that are empty, or contain only comments, after templating or merging
+    are no longer generated, and any existing copies are removed. Files
+    processed using the ``copy`` strategy are not affected.
+fixes:
+  - |
+    Fixes an issue where Kayobe generated a ``multipath.conf`` containing
+    only comments when ``kolla_enable_multipathd`` was ``true`` and
+    ``kolla_extra_multipathd`` was not set. This overrode the configuration
+    file provided by Kolla Ansible, and caused ``multipathd`` to fail.
