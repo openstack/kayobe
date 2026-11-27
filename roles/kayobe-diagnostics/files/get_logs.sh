@@ -148,6 +148,22 @@ copy_logs() {
 
     iptables-save > ${LOG_DIR}/system_logs/iptables.txt
 
+    # Networking diagnostics. Per-interface counters and bridge state help
+    # to locate where packets are dropped, e.g. between Tenks VMs and the
+    # seed. iptables-save does not show native nftables rules.
+    uname -a > ${LOG_DIR}/system_logs/uname.txt
+    ip -s -d link > ${LOG_DIR}/system_logs/ip-link-stats.txt
+    if [[ -x "$(command -v bridge)" ]]; then
+        bridge -d link > ${LOG_DIR}/system_logs/bridge-link.txt
+        bridge fdb > ${LOG_DIR}/system_logs/bridge-fdb.txt
+    fi
+    if [[ -x "$(command -v nft)" ]]; then
+        nft list ruleset > ${LOG_DIR}/system_logs/nft-ruleset.txt
+    fi
+    sysctl -a 2>/dev/null | grep -E 'net\.bridge|rp_filter|forwarding' > ${LOG_DIR}/system_logs/sysctl-net.txt
+    lsmod > ${LOG_DIR}/system_logs/lsmod.txt
+    dmesg -T > ${LOG_DIR}/system_logs/dmesg.txt
+
     lsblk | tee ${LOG_DIR}/system_logs/lsblk.txt
 
     if [ `command -v dpkg` ]; then
