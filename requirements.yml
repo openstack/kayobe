@@ -32,7 +32,7 @@ collections:
   - name: stackhpc.network
     version: 1.0.0
   - name: stackhpc.openstack
-    version: 0.10.2
+    version: 0.14.1
 
 roles:
   - src: ahuffman.resolv
