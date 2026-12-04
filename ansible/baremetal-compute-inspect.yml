@@ -1,7 +1,7 @@
 ---
 # This playbook will ensure that all baremetal compute nodes in the
-# baremetal-compute ansible group are inspected. The nodes should be in the
-# 'manageable' state.
+# baremetal-compute ansible group are inspected. Nodes not in the
+# 'manageable', 'inspect failed' or 'available' state are skipped.
 
 # We install openstacksdk in a virtualenv on one of the controllers, and delegate to
 # it when executing the stackhpc.os-ironic-state role.
@@ -30,6 +30,20 @@
     venv: "{{ virtualenv_path }}/openstacksdk"
     ansible_python_interpreter: "{{ venv }}/bin/python"
   tasks:
+    - name: Get baremetal node from Ironic
+      openstack.cloud.baremetal_node_info:
+        auth_type: "{{ openstack_auth_type }}"
+        auth: "{{ openstack_auth }}"
+        ca_cert: "{{ openstack_cacert | default(omit, true) }}"
+        interface: "{{ openstack_interface | default(omit, true) }}"
+        name: "{{ inventory_hostname }}"
+      register: baremetal_compute_inspect_info
+      delegate_to: "{{ controller_host }}"
+      vars:
+        # NOTE: Without this, the controller's ansible_host variable will not
+        # be respected when using delegate_to.
+        ansible_host: "{{ hostvars[controller_host].ansible_host | default(controller_host) }}"
+
     - name: Ensure baremetal compute nodes are inspected in ironic
       openstack.cloud.baremetal_inspect:
         auth_type: "{{ openstack_auth_type }}"
@@ -44,3 +58,6 @@
         # NOTE: Without this, the controller's ansible_host variable will not
         # be respected when using delegate_to.
         ansible_host: "{{ hostvars[controller_host].ansible_host | default(controller_host) }}"
+      when: >-
+        (baremetal_compute_inspect_info.nodes | first | default({})).provision_state |
+        default(none) in ['manageable', 'inspect failed', 'available']

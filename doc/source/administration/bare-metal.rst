@@ -86,6 +86,8 @@ move the baremetal compute nodes from the ``manageable`` state to the
 
     (kayobe) $ kayobe baremetal compute provide
 
+Nodes not in the ``manageable`` state are skipped.
+
 Inspect
 -------
 
@@ -94,6 +96,8 @@ failed``, or ``available``. To trigger hardware inspection on the baremetal
 compute nodes::
 
     (kayobe) $ kayobe baremetal compute inspect
+
+Nodes in other states are skipped.
 
 Updating Firmware
 -----------------
