@@ -1,0 +1,17 @@
+---
+features:
+  - |
+    Adds a ``neutron_network_name`` network attribute, which sets the name
+    of the Neutron network registered for a bare metal workload
+    provisioning, cleaning or inspection network. The
+    ``kolla_ironic_provisioning_network``, ``kolla_ironic_cleaning_network``
+    and ``kolla_ironic_inspection_network`` variables take precedence over
+    this attribute when set.
+upgrade:
+  - |
+    The ``kolla_ironic_cleaning_network`` and
+    ``kolla_ironic_inspection_network`` variables no longer follow an
+    overridden ``kolla_ironic_provisioning_network`` when they share a
+    Kayobe network with the provisioning network. Instead, set the
+    ``neutron_network_name`` attribute of the network, or override all of
+    these variables consistently.

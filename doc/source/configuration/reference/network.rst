@@ -48,6 +48,11 @@ supported:
     IP address of the gateway for a neutron subnet based on this network.
 ``neutron_dns_servers``
     List of DNS servers to be configured when registering the network in Neutron.
+``neutron_network_name``
+    Name of the network and subnet registered in Neutron for this network, when
+    it is used as a bare metal workload provisioning, cleaning or inspection
+    network. Default is based on the role of the network. See
+    :ref:`workload-neutron-network-names`.
 ``inspection_dns_servers``
     List of DNS servers used for :ironic-doc:`unmanaged inspection <admin/drivers>`.
     These are configured as options on the standalone dnsmasq instance that hands
@@ -1020,7 +1025,9 @@ By default, Kayobe will register the following networks:
 * :ref:`workload-provisioning-network`
 * :ref:`workload-inspection-network`
 
-as part of ``kayobe overcloud post configure``. You can change this behaviour
+as part of ``kayobe overcloud post configure``. See
+:ref:`workload-neutron-network-names` for how these networks are named in
+Neutron, and when networks are shared. You can change this behaviour
 for all networks with the ``openstack_network_registration_enabled`` variable:
 
 .. code-block:: yaml
@@ -1199,6 +1206,42 @@ and inspection DNS servers:
 
    This pool should not overlap with a kayobe or neutron allocation pool on the
    same network.
+
+.. _workload-neutron-network-names:
+
+Workload Neutron Network Names
+------------------------------
+
+When Ironic is enabled, ``kayobe overcloud post configure`` registers the
+workload provisioning, cleaning and inspection networks in Neutron. Each
+unique network is registered once.
+
+By default, the Neutron networks are named ``provision-net``,
+``cleaning-net`` and ``inspection-net``. A Kayobe network that fulfils more
+than one of these roles takes the first of these names that applies. The name
+may be changed using the ``neutron_network_name`` attribute of the Kayobe
+network.
+
+.. note::
+
+   This example assumes that the ``example`` network is mapped to
+   ``provision_wl_net_name``.
+
+To register a network called ``example`` in Neutron as
+``baremetal-provisioning``:
+
+.. code-block:: yaml
+
+   example_neutron_network_name: baremetal-provisioning
+
+The Neutron network names may also be set using the
+``kolla_ironic_provisioning_network``, ``kolla_ironic_cleaning_network`` and
+``kolla_ironic_inspection_network`` variables in
+``${KAYOBE_CONFIG_PATH}/ironic.yml``. These variables take precedence over the
+``neutron_network_name`` network attribute. If they are overridden, ensure that
+they use the same name where they refer to the same Kayobe network, otherwise
+Neutron will reject the registration of a second network on the same network
+segment.
 
 Neutron Networking
 ==================
