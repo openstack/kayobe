@@ -166,25 +166,18 @@
   tasks:
     - name: Set Kolla Ansible host variables
       vars:
-        require_ironic_networks: >-
-          {{ kolla_enable_ironic | bool and
-             inventory_hostname in groups[controller_ironic_conductor_group] }}
         ironic_networks:
           - network: "{{ provision_wl_net_name }}"
-            required: "{{ require_ironic_networks }}"
+            required: "{{ provision_wl_net_required | bool }}"
           - network: "{{ cleaning_net_name }}"
-            required: "{{ require_ironic_networks }}"
-        require_provider_networks: >-
-          {{ kolla_enable_neutron | bool and
-             (inventory_hostname in groups[controller_network_group] or
-              (kolla_enable_neutron_provider_networks | bool and inventory_hostname in groups['compute'])) }}
+            required: "{{ cleaning_net_required | bool }}"
         # This expression generates a list containing an item for each network
         # in external_net_names, in the format required by the
         # external_networks argument of the kolla_ansible_host_vars action
         # plugin.
         provider_networks: >-
           {{ dict(external_net_names |
-                  zip_longest([], fillvalue=require_provider_networks)) |
+                  zip_longest([], fillvalue=external_net_required | bool)) |
              dict2items(key_name='network', value_name='required') }}
       kolla_ansible_host_vars:
         interfaces:
@@ -207,11 +200,11 @@
           - var_name: "kolla_provision_interface"
             description: "Bare metal provisioning network"
             network: "{{ provision_wl_net_name }}"
-            required: "{{ require_ironic_networks }}"
+            required: "{{ provision_wl_net_required | bool }}"
           - var_name: "kolla_inspector_dnsmasq_interface"
             description: "Bare metal introspection network"
             network: "{{ inspection_net_name }}"
-            required: "{{ require_ironic_networks }}"
+            required: "{{ inspection_net_required | bool }}"
           - var_name: "kolla_dns_interface"
             description: "DNS network"
             network: "{{ public_net_name }}"
@@ -223,7 +216,7 @@
           - var_name: "kolla_external_vip_interface"
             description: "External network"
             network: "{{ public_net_name }}"
-            required: "{{ inventory_hostname in groups[controller_loadbalancer_group] }}"
+            required: "{{ public_net_required | bool }}"
         external_networks: "{{ ironic_networks + provider_networks }}"
       register: kolla_host_vars_result
 
