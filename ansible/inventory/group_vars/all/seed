@@ -12,7 +12,7 @@ seed_bootstrap_user: "{{ os_distribution }}"
 # List of networks to which seed nodes are attached.
 seed_network_interfaces: >
   {{ (seed_default_network_interfaces +
-      seed_extra_network_interfaces) | select | unique | list }}
+      network_interfaces_extra) | select | unique | list }}
 
 # List of default networks to which seed nodes are attached.
 seed_default_network_interfaces: "{{ network_interfaces_default }}"

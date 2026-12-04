@@ -138,6 +138,35 @@ network_role_names:
 # List of default networks to which nodes are attached.
 network_interfaces_default: "{{ network_role_names | net_default_interfaces | select | unique | list }}"
 
+# List of groups and the extra networks to which hosts in each group are
+# attached. Hosts in more than one group are attached to the extra networks of
+# each of their groups.
+network_interfaces_extra_groups:
+  - group: ansible-control
+    networks: "{{ ansible_control_extra_network_interfaces }}"
+  - group: compute
+    networks: "{{ compute_extra_network_interfaces }}"
+  - group: controllers
+    networks: "{{ controller_extra_network_interfaces }}"
+  - group: "{{ controller_network_group }}"
+    networks: "{{ controller_network_host_extra_network_interfaces }}"
+  - group: infra-vms
+    networks: "{{ infra_vm_extra_network_interfaces }}"
+  - group: monitoring
+    networks: "{{ monitoring_extra_network_interfaces }}"
+  - group: seed
+    networks: "{{ seed_extra_network_interfaces }}"
+  - group: seed-hypervisor
+    networks: "{{ seed_hypervisor_extra_network_interfaces }}"
+  - group: storage
+    networks: "{{ storage_extra_network_interfaces }}"
+
+# List of extra networks to which nodes are attached.
+network_interfaces_extra: >-
+  {{ network_interfaces_extra_groups |
+     selectattr('group', 'in', group_names) |
+     map(attribute='networks') | flatten | select | unique | list }}
+
 ###############################################################################
 # Network virtual patch link configuration.
 

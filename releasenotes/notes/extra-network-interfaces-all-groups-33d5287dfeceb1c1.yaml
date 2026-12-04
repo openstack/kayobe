@@ -1,0 +1,11 @@
+---
+upgrade:
+  - |
+    Hosts in more than one group are now attached to the extra networks of
+    each of their groups, as defined by ``<group>_extra_network_interfaces``.
+    Previously, such hosts were attached only to the extra networks of
+    whichever group took precedence. For example, a host in both the
+    ``compute`` and ``storage`` groups is now attached to the networks in
+    both ``compute_extra_network_interfaces`` and
+    ``storage_extra_network_interfaces``. The mapping of groups to extra
+    networks is defined by ``network_interfaces_extra_groups``.

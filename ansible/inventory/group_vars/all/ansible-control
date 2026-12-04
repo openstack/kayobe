@@ -12,7 +12,7 @@ ansible_control_bootstrap_user: "{{ os_distribution }}"
 # List of networks to which Ansible control host are attached.
 ansible_control_network_interfaces: >
   {{ (ansible_control_default_network_interfaces +
-      ansible_control_extra_network_interfaces) | select | unique | list }}
+      network_interfaces_extra) | select | unique | list }}
 
 # List of default networks to which Ansible control host are attached.
 ansible_control_default_network_interfaces: "{{ network_interfaces_default }}"
