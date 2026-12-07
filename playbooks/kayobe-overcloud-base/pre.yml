@@ -2,6 +2,10 @@
 - hosts: primary
   environment:
     KAYOBE_CONFIG_SOURCE_PATH: "{{ kayobe_config_src_dir }}"
+  vars:
+    tenks_compute_configs:
+      - tenks-deploy-config-compute.yml
+      - tenks-deploy-config-compute-libvirt-on-host.yml
   tasks:
     # NOTE(mgoddard): The kayobe dev config by default expects a bridge -
     # breth1 - to exist with an IP address of 192.168.33.3.
@@ -86,9 +90,13 @@
         dest: "{{ kayobe_config_src_dir }}/etc/kayobe/kolla/config/nfs_shares"
         mode: "0644"
 
+    # NOTE(wszumski): The TLS jobs use
+    # tenks-deploy-config-compute-libvirt-on-host.yml (see TENKS_CONFIG_PATH in
+    # run.yml), so update both Tenks configs.
     - name: Configure Tenks to use UEFI boot mode
+      loop: "{{ tenks_compute_configs }}"
       replace:
-        path: "{{ kayobe_src_dir }}/dev/tenks-deploy-config-compute.yml"
+        path: "{{ kayobe_src_dir }}/dev/{{ item }}"
         regexp: '^default_boot_mode: .*$'
         replace: 'default_boot_mode: "uefi"'
       when: ironic_boot_mode == 'uefi'
