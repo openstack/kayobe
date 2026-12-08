@@ -154,6 +154,10 @@
             kolla_inspector_dhcp_pool_end: "1.2.3.5"
             kolla_inspector_netmask: "255.255.255.0"
             kolla_inspector_default_gateway: "1.2.3.6"
+            kolla_inspector_unmanaged_kernel_options:
+              - "console=ttyS0"
+              - "ipa-insecure=1"
+              - "ipa-collect-lldp=1"
             # Enable everything.
             kolla_enable_aodh: True
             kolla_enable_barbican: True
@@ -260,6 +264,10 @@
               ironic_dnsmasq_dhcp_ranges:
                 - range: "1.2.3.4,1.2.3.5,255.255.255.0"
                   routers: "1.2.3.6"
+              ironic_kernel_cmdline_extras:
+                - "console=ttyS0"
+                - "ipa-insecure=1"
+                - "ipa-collect-lldp=1"
               # NOTE: The following options are not present in globals.yml.
               # It's possible this is related to the use of hostvars and
               # include_role, caused by something like
