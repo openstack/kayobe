@@ -1,0 +1,10 @@
+---
+fixes:
+  - |
+    Fixes an issue where Rocky Linux IPA images built from the master branch
+    of ironic-python-agent-builder did not configure networking, causing
+    inspection and deployment to time out. ``ipa_build_dib_env_default`` now
+    sets ``DIB_SIMPLE_INIT_NO_DHCP_FALLBACK`` to ``"0"``, which re-enables
+    Glean's DHCP fallback for all IPA images, as before. See `bug 2191346
+    <https://bugs.launchpad.net/ironic-python-agent-builder/+bug/2191346>`__
+    for details.

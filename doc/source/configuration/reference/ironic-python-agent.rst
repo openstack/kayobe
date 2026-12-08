@@ -74,7 +74,8 @@ image build``.
     int }}", "DIB_REPOLOCATION_ironic_python_agent": "{{ ipa_build_source_url
     }}", "DIB_REPOREF_ironic_python_agent": "{{ ipa_build_source_version }}",
     "DIB_REPOREF_requirements": "{{ ipa_build_source_version }}",
-    "DIB_IPA_COMPRESS_CMD": 'zstd -19'}``
+    "DIB_IPA_COMPRESS_CMD": 'zstd -19', "DIB_SIMPLE_INIT_NO_DHCP_FALLBACK":
+    "0"}``
 ``ipa_build_dib_env_extra``
     Dictionary of additional environment variables to provide to Diskimage
     Builder (DIB) during IPA image build. Default is empty.

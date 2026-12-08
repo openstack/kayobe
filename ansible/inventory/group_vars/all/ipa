@@ -64,6 +64,11 @@ ipa_build_dib_env_default:
   DIB_REPOREF_ironic_python_agent: "{{ ipa_build_source_version }}"
   DIB_REPOREF_requirements: "{{ ipa_build_source_version }}"
   DIB_IPA_COMPRESS_CMD: 'zstd -19'
+  # TODO(wszumski): Remove when
+  # https://bugs.launchpad.net/ironic-python-agent-builder/+bug/2191346 is
+  # closed. Rocky Linux IPA images get no network configuration when Glean's
+  # DHCP fallback is disabled.
+  DIB_SIMPLE_INIT_NO_DHCP_FALLBACK: "0"
 
 # Dictionary of additional environment variables to provide to Diskimage
 # Builder (DIB) during IPA image build.
