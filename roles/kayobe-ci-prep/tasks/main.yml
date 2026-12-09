@@ -29,6 +29,7 @@
     - name: Install dbus for debian system
       apt:
         name: dbus
+        update_cache: true
 
     - name: Install packages needed for unprivileged mode
       apt:
