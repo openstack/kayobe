@@ -110,6 +110,17 @@
         kayobe_galaxy_requirements_src_dir: "{{ kolla_ansible_src_dir }}"
         kayobe_galaxy_requirements_dest_path: "/tmp/kolla-ansible-requirements.yml"
 
+    # NOTE(wszumski): Kolla Ansible's requirements-core.yml sets the source of
+    # each collection to galaxy.ansible.com, which bypasses the Galaxy server
+    # list in ansible.cfg. Install them from the OpenDev Galaxy mirror instead.
+    - name: Update kolla-ansible requirements-core.yml
+      include_role:
+        name: kayobe-galaxy-mirror-requirements
+      vars:
+        kayobe_galaxy_mirror_requirements_src_dir: "{{ kolla_ansible_src_dir }}"
+        kayobe_galaxy_mirror_requirements_src_path: "requirements-core.yml"
+        kayobe_galaxy_mirror_requirements_dest_path: "/tmp/kolla-ansible-requirements-core.yml"
+
     # NOTE(wszumski): I explored running as an unprivileged user, but it looked like
     # a world of pain, so I've gone for this simpler approach (for now).
     - block:
@@ -211,5 +222,14 @@
             kayobe_galaxy_requirements_src_dir: "{{ previous_kolla_ansible_src_dir }}"
             kayobe_galaxy_requirements_branch: "stable/{{ previous_release | lower }}"
             kayobe_galaxy_requirements_dest_path: "/tmp/previous-kolla-ansible-requirements.yml"
+
+        - name: Update kolla-ansible requirements-core.yml
+          include_role:
+            name: kayobe-galaxy-mirror-requirements
+          vars:
+            kayobe_galaxy_mirror_requirements_src_dir: "{{ previous_kolla_ansible_src_dir }}"
+            kayobe_galaxy_mirror_requirements_branch: "stable/{{ previous_release | lower }}"
+            kayobe_galaxy_mirror_requirements_src_path: "requirements-core.yml"
+            kayobe_galaxy_mirror_requirements_dest_path: "/tmp/previous-kolla-ansible-requirements-core.yml"
 
       when: is_upgrade
