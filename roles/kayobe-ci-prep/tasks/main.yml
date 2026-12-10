@@ -31,6 +31,24 @@
         name: dbus
         update_cache: true
 
+    # NOTE(bbezak): Stopping glean@ in disable-glean kills the DHCP client started
+    # by ifup, so the address is lost when the lease expires.
+    - name: Ensure Glean systemd drop-in directory exists
+      file:
+        path: /etc/systemd/system/glean@.service.d
+        state: directory
+
+    - name: Ensure stopping Glean does not kill the DHCP client
+      copy:
+        dest: /etc/systemd/system/glean@.service.d/kayobe-ci.conf
+        content: |
+          [Service]
+          KillMode=process
+
+    - name: Reload systemd daemon
+      systemd:
+        daemon_reload: true
+
     - name: Install packages needed for unprivileged mode
       apt:
         name: "{{ item }}"
