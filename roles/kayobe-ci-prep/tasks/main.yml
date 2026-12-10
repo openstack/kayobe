@@ -67,5 +67,20 @@
         name: "kernel-modules-extra-matched"
         state: present
 
+    # NOTE(bbezak): OpenSSH >= 9.8 penalises addresses that fail to
+    # authenticate, which can block Kayobe's own pre-bootstrap SSH probes.
+    - name: Ensure sshd does not penalise local addresses
+      copy:
+        content: "PerSourcePenaltyExemptList 192.168.33.0/24\n"
+        dest: /etc/ssh/sshd_config.d/00-kayobe-ci.conf
+        mode: "0644"
+      register: sshd_penalties
+
+    - name: Ensure sshd is reloaded
+      service:
+        name: sshd
+        state: reloaded
+      when: sshd_penalties is changed
+
   when: ansible_facts.os_family == 'RedHat'
   become: true
