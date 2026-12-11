@@ -69,6 +69,24 @@
               {{ ci_bifrost_pbr_versions.stdout_lines |
                  reject('search', '"git_version": "' ~ item.stdout[:7]) | list }}
 
+    # NOTE(wszumski): Building images with diskimage-builder can change the
+    # group of host device nodes such as /dev/kvm to a group ID from the
+    # image, which prevents libvirt from using KVM for the Tenks VMs. See
+    # https://bugs.launchpad.net/diskimage-builder/+bug/2123906. This can be
+    # removed when
+    # https://review.opendev.org/c/openstack/diskimage-builder/+/1018659 is
+    # merged.
+    - name: Ensure KVM device nodes are owned by the kvm group
+      shell:
+        cmd: |
+          for dev in /dev/kvm /dev/vhost-net /dev/vhost-vsock; do
+            if [ -e $dev ]; then
+              chgrp kvm $dev
+            fi
+          done
+        executable: /bin/bash
+      become: true
+
     - name: Ensure test Tenks cluster is deployed
       shell:
         # Pass absolute source directory, since otherwise the `chdir` will
