@@ -33,8 +33,6 @@ chrony_ntp_servers:
     type: pool
     options:
       - option: iburst
-      - option: minpoll
-        val: 8
 
 # Synchronise hardware clock with system time. Default is true.
 chrony_rtcsync_enabled: true
