@@ -18,9 +18,9 @@ dnf_rocky_mirror_host: 'dl.rockylinux.org'
 # Mirror directory for DNF Rocky repos. Default value is 'pub/rocky'.
 dnf_rocky_mirror_directory: 'pub/rocky'
 
-# Mirror FQDN for DNF EPEL repos. Default value is
-# 'download.fedoraproject.org'.
-dnf_epel_mirror_host: 'download.fedoraproject.org'
+# Mirror FQDN for DNF EPEL repos. If unset, the Fedora metalink is used and
+# dnf_epel_mirror_directory is ignored. Default value is unset.
+dnf_epel_mirror_host: ''
 
 # Mirror directory for DNF EPEL repos. Default value is 'pub/epel'.
 dnf_epel_mirror_directory: 'pub/epel'

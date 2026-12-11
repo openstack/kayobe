@@ -246,10 +246,16 @@ Rocky Linux repository mirrors are configured via the following variables:
 
 EPEL repository mirrors are configured via the following variables:
 
-* ``dnf_epel_mirror_host`` (default ``download.fedoraproject.org``) is the
-  mirror hostname.
+* ``dnf_epel_mirror_host`` (default unset) is the mirror hostname.
 * ``dnf_epel_mirror_directory`` (default ``pub/epel``) is a directory on the
   mirror in which repositories may be accessed.
+
+If ``dnf_epel_mirror_host`` is unset, the EPEL repositories are configured
+with the Fedora metalink rather than a ``baseurl``, and
+``dnf_epel_mirror_directory`` is ignored. This lets DNF validate repository
+metadata and fail over between public mirrors, avoiding errors caused by
+mirrors that are not fully synchronised. It requires HTTPS access to
+``mirrors.fedoraproject.org``.
 
 For example, to configure Rocky Linux and EPEL mirrors at mirror.example.com:
 
