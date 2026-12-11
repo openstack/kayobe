@@ -22,6 +22,10 @@
     name: []
     update_cache: yes
   become: True
+  register: dnf_update_cache_result
+  retries: 3
+  delay: 10
+  until: dnf_update_cache_result is success
 
 # NOTE(mgoddard): Install epel-release to ensure it does not get installed
 # later and override our repo file.
@@ -49,4 +53,8 @@
     name: []
     update_cache: yes
   become: True
+  register: dnf_update_cache_result
+  retries: 3
+  delay: 10
+  until: dnf_update_cache_result is success
   when: dnf_install_epel | bool

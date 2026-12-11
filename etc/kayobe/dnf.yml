@@ -24,8 +24,8 @@
 # Mirror directory for Yum Rocky repos. Default value is 'pub/rocky'.
 #dnf_rocky_mirror_directory:
 
-# Mirror FQDN for Yum EPEL repos. Default value is
-# 'download.fedoraproject.org'.
+# Mirror FQDN for Yum EPEL repos. If unset, the Fedora metalink is used and
+# dnf_epel_mirror_directory is ignored. Default value is unset.
 #dnf_epel_mirror_host:
 
 # Mirror directory for Yum EPEL repos. Default value is 'pub/epel'.
