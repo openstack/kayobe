@@ -405,11 +405,14 @@ class EnvironmentFinder(object):
         if not isinstance(dependencies, list):
             raise exception.Error(".kayobe-environment: dependencies field "
                                   "should be a list")
-        result[environment] |= set(dependencies)
         for dependency in dependencies:
             if not isinstance(dependency, str):
                 raise exception.Error("Kayobe environment dependency items "
                                       "should be strings")
+            # Keep the listed order: a set would make the order of
+            # independent dependencies vary between runs.
+            if dependency not in result[environment]:
+                result[environment].append(dependency)
             self._collect(dependency, result, visited)
 
     def ordered(self):
@@ -419,11 +422,12 @@ class EnvironmentFinder(object):
             return []
         if self._ordering is not None:
             return self._ordering.copy()
-        graph = defaultdict(set)
+        graph = defaultdict(list)
         self._collect(environment, graph, set())
         ts = graphlib.TopologicalSorter(graph)
         try:
-            ordering = list(ts.static_order())
+            # Only used to detect cycles.
+            ts.prepare()
         except graphlib.CycleError as e:
             # https://docs.python.org/3/library/graphlib.html#graphlib.CycleError
             cycle = e.args[1]
@@ -431,8 +435,31 @@ class EnvironmentFinder(object):
                                   "environment dependencies. Please break "
                                   "this cycle and try again. The cycle is: %s"
                                   % cycle)
-        self._ordering = ordering if ordering else [environment]
+        self._ordering = self._dependencies_first(environment, graph)
         return self._ordering.copy()
+
+    @staticmethod
+    def _dependencies_first(environment, graph):
+        """Order environments so that each follows its dependencies.
+
+        A depth-first, post-order walk in the order dependencies are listed:
+        an environment comes after its dependencies, and a dependency comes
+        after the ones listed before it, so later ones take precedence. The
+        graph must not contain cycles.
+        """
+        ordering = []
+        seen = set()
+
+        def visit(env):
+            if env in seen:
+                return
+            seen.add(env)
+            for dependency in graph.get(env, []):
+                visit(dependency)
+            ordering.append(env)
+
+        visit(environment)
+        return ordering
 
     def ordered_paths(self):
         """Paths to each environment ordered by the constraints"""
