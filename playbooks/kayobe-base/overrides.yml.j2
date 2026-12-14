@@ -5,3 +5,6 @@ kayobe_control_host_become: "{{ kayobe_control_host_become }}"
 # Disable external network connectivity check in CI. We see random failures
 # pinging 8.8.8.8.
 nc_skip_external_net: true
+
+# Install Kolla Ansible's core collections from the OpenDev Galaxy mirror.
+kolla_ansible_core_requirements_yml: "/tmp/kolla-ansible-requirements-core.yml"

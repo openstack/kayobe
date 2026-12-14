@@ -1,0 +1,30 @@
+---
+- name: Slurp requirements file
+  command:
+    cmd: "git show {{ kayobe_galaxy_mirror_requirements_branch }}:{{ kayobe_galaxy_mirror_requirements_src_path }}"
+    chdir: "{{ kayobe_galaxy_mirror_requirements_src_dir }}"
+  register: requirements_yml
+
+- name: Write requirements file using Galaxy mirror
+  copy:
+    content: "{{ new_requirements | to_nice_yaml }}"
+    dest: "{{ kayobe_galaxy_mirror_requirements_dest_path }}"
+  vars:
+    old_requirements: "{{ requirements_yml.stdout | from_yaml }}"
+    old_collections: "{{ old_requirements.collections | default([]) }}"
+    upstream_collections: >-
+      {{ old_collections
+         | selectattr('source', 'defined')
+         | selectattr('source', 'search', kayobe_galaxy_mirror_requirements_upstream_pattern)
+         | list }}
+    mirrored_collections: >-
+      {{ upstream_collections
+         | map('combine', {'source': kayobe_galaxy_mirror_requirements_url})
+         | list }}
+    other_collections: >-
+      {{ old_collections
+         | reject('in', upstream_collections)
+         | list }}
+    new_requirements: >-
+      {{ old_requirements
+         | combine({'collections': other_collections + mirrored_collections}) }}
