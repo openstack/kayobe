@@ -5,7 +5,7 @@
     chdir: "{{ kayobe_galaxy_mirror_requirements_src_dir }}"
   register: requirements_yml
 
-- name: Write requirements file using Galaxy mirror
+- name: Write requirements file using Galaxy server list
   copy:
     content: "{{ new_requirements | to_nice_yaml }}"
     dest: "{{ kayobe_galaxy_mirror_requirements_dest_path }}"
@@ -17,9 +17,12 @@
          | selectattr('source', 'defined')
          | selectattr('source', 'search', kayobe_galaxy_mirror_requirements_upstream_pattern)
          | list }}
+    # Drop the source so that the Galaxy server list in ansible.cfg is used.
     mirrored_collections: >-
       {{ upstream_collections
-         | map('combine', {'source': kayobe_galaxy_mirror_requirements_url})
+         | map('dict2items')
+         | map('rejectattr', 'key', 'equalto', 'source')
+         | map('items2dict')
          | list }}
     other_collections: >-
       {{ old_collections

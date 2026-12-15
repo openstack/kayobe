@@ -112,7 +112,8 @@
 
     # NOTE(wszumski): Kolla Ansible's requirements-core.yml sets the source of
     # each collection to galaxy.ansible.com, which bypasses the Galaxy server
-    # list in ansible.cfg. Install them from the OpenDev Galaxy mirror instead.
+    # list in ansible.cfg. Remove the source so that they are installed from
+    # the OpenDev Galaxy mirror, falling back to galaxy.ansible.com.
     - name: Update kolla-ansible requirements-core.yml
       include_role:
         name: kayobe-galaxy-mirror-requirements
