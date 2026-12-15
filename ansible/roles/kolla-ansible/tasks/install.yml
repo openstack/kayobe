@@ -119,9 +119,13 @@
 - name: Ensure core Ansible collections are installed
   command:
     cmd: >-
-      ansible-galaxy collection install --force
+      ansible-galaxy collection install --force --no-cache
       -r {{ kolla_ansible_core_requirements_yml }}
       -p {{ kolla_ansible_venv }}/share/kolla-ansible/ansible/collections/
+  # NOTE(wszumski): Do not use the ansible-galaxy response cache. A failed
+  # request to one Galaxy server can leave an entry without results in the
+  # cache. The entry is saved and makes later lookups on that server fail for
+  # up to a day. The same applies to the other collection installs below.
   environment:
     # NOTE(wszumski): Ignore collections shipped with ansible, so that we can install
     # newer versions.
@@ -138,7 +142,7 @@
 - name: Ensure Ansible collections are installed
   command:
     cmd: >-
-      ansible-galaxy collection install --force
+      ansible-galaxy collection install --force --no-cache
       -r {{ kolla_ansible_requirements_yml }}
       -p {{ kolla_ansible_venv }}/share/kolla-ansible/ansible/collections/
   environment:
@@ -163,7 +167,7 @@
 - name: Ensure custom Ansible collections are installed
   command:
     cmd: >-
-      ansible-galaxy collection install --force
+      ansible-galaxy collection install --force --no-cache
       -r {{ item.item }}
       -p {{ kolla_ansible_venv }}/share/kolla-ansible/ansible/collections/
   with_items: "{{ kolla_ansible_custom_requirements_file.results }}"

@@ -65,7 +65,8 @@ class TestCase(unittest.TestCase):
                                           "install", "--collections-path",
                                           "/path/to/collections",
                                           "--requirements-file",
-                                          "/path/to/collection/file"],
+                                          "/path/to/collection/file",
+                                          "--no-cache"],
                                          env=env)
 
     @mock.patch.object(utils, "run_command")
@@ -83,7 +84,8 @@ class TestCase(unittest.TestCase):
                                           "install", "--collections-path",
                                           "/path/to/collections",
                                           "--requirements-file",
-                                          "/path/to/collection/file"],
+                                          "/path/to/collection/file",
+                                          "--no-cache"],
                                          env=expected_env)
 
     @mock.patch.object(utils, "run_command")
@@ -114,7 +116,8 @@ class TestCase(unittest.TestCase):
                                           "install", "--collections-path",
                                           "/path/to/collections",
                                           "--requirements-file",
-                                          "/path/to/collection/file"],
+                                          "/path/to/collection/file",
+                                          "--no-cache"],
                                          env=env)
 
     @mock.patch.object(utils, "run_command")

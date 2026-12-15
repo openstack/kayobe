@@ -1,0 +1,9 @@
+---
+fixes:
+  - |
+    Fixes an issue where installing Ansible collections for Kayobe or Kolla
+    Ansible could fail with ``Missing expected 'results' in ansible-galaxy
+    cache``. This happened when an earlier ``ansible-galaxy`` run had a failed
+    request to a Galaxy server, which left a broken entry in the shared
+    response cache. Collections are now installed without using the
+    ``ansible-galaxy`` response cache.
