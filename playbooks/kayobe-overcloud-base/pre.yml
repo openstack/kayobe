@@ -101,6 +101,12 @@
         replace: 'default_boot_mode: "uefi"'
       when: ironic_boot_mode == 'uefi'
 
+    - name: Configure Tenks not to enrol redfish node in Ironic
+      replace:
+        path: "{{ kayobe_src_dir }}/dev/tenks-deploy-config-compute.yml"
+        regexp: '^( *)node_name_prefix: red\n\1ironic_config:\n(\1  .+\n)*'
+        replace: '\1node_name_prefix: red\n'
+
     - name: Ensure baremetal inventory exists
       template:
         src: baremetal.j2
