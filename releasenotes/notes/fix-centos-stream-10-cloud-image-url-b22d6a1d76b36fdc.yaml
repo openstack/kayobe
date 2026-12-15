@@ -1,0 +1,11 @@
+---
+fixes:
+  - |
+    Fixes the default CentOS Stream 10 cloud image URL used for the seed VM
+    (``seed_vm_root_image``) and infra VMs (``infra_vm_root_image``). Upstream
+    renamed the image, and the old
+    ``CentOS-Stream-GenericCloud-x86_64-10-latest.x86_64.qcow2`` alias is no
+    longer available. The default is now
+    ``CentOS-Stream-GenericCloud-10-latest.x86_64.qcow2``. See `CentOS infra
+    issue 2030 <https://gitlab.com/CentOS/infra/tracker/-/work_items/2030>`__
+    for details.
