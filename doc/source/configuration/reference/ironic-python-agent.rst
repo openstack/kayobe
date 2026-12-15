@@ -381,3 +381,14 @@ The following example shows how to pass additional kernel arguments to IPA:
 
    ipa_kernel_options_extra:
      - "foo=bar"
+
+These kernel arguments are used when IPA is booted for inspection. When
+Ironic manages the inspection boot using PXE or iPXE, it also appends
+``kolla_ironic_pxe_append_params``.
+
+For unmanaged inspection and node discovery, nodes boot IPA using the
+inspector default PXE configuration. By default this uses the same kernel
+arguments as managed inspection, so that IPA behaves the same way whichever
+boot path is used. This may be customised via
+``inspector_unmanaged_kernel_options`` in ``inspector.yml``, which defaults to
+``{{ kolla_ironic_pxe_append_params + inspector_extra_kernel_options }}``.

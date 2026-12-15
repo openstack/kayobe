@@ -403,9 +403,11 @@ ironic_dnsmasq_dhcp_ranges:
     ntp_server: "{{ kolla_ironic_ntp_server }}"
 {% endif %}
 {% endif %}
-{% if kolla_inspector_extra_kernel_options %}
+{% if kolla_inspector_unmanaged_kernel_options %}
 ironic_kernel_cmdline_extras:
-{{ kolla_inspector_extra_kernel_options | to_nice_yaml }}
+{{ (kolla_inspector_unmanaged_kernel_options.split()
+    if kolla_inspector_unmanaged_kernel_options is string
+    else kolla_inspector_unmanaged_kernel_options) | to_nice_yaml }}
 {% endif %}
 # PXE bootloader file for Ironic Inspector, relative to /var/lib/ironic/tftpboot.
 #ironic_dnsmasq_boot_file: "pxelinux.0"

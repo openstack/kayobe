@@ -1,0 +1,27 @@
+---
+features:
+  - |
+    Adds a new variable, ``inspector_unmanaged_kernel_options``, to configure
+    the kernel parameters used to boot Ironic Python Agent (IPA) for unmanaged
+    inspection and node discovery.
+fixes:
+  - |
+    Fixes an issue where IPA booted for unmanaged inspection or node discovery
+    did not receive the kernel parameters in ``kolla_ironic_pxe_append_params``
+    that are used for managed inspection, such as ``console`` and
+    ``ipa-ntp-server``, or any added via
+    ``kolla_ironic_kernel_append_params_extra``. For example, in deployments
+    using internal TLS with ``ipa-insecure=1`` configured, inspection could
+    time out if the node booted using the inspector default PXE
+    configuration. By default, these parameters are now also used for
+    unmanaged inspection.
+upgrade:
+  - |
+    The kernel parameters used to boot IPA for unmanaged inspection and node
+    discovery now also include ``kolla_ironic_pxe_append_params`` by default,
+    in addition to ``inspector_extra_kernel_options``. To use different
+    parameters for unmanaged inspection, set
+    ``inspector_unmanaged_kernel_options``. If parameters from
+    ``kolla_ironic_pxe_append_params`` were previously added to
+    ``ipa_kernel_options_extra`` or ``inspector_extra_kernel_options`` as a
+    workaround, they should be removed to avoid passing them twice.

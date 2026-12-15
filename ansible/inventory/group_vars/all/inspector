@@ -9,8 +9,19 @@ inspector_inspection_timeout: 1200
 ###############################################################################
 # Ironic inspector PXE configuration.
 
-# List of extra kernel parameters for the inspector default PXE configuration.
+# List of extra kernel parameters for Ironic Python Agent (IPA) when booted for
+# inspection. Default is {{ ipa_kernel_options }}.
 inspector_extra_kernel_options: "{{ ipa_kernel_options }}"
+
+# List of kernel parameters for the inspector default PXE configuration, used
+# for unmanaged inspection and discovery. Default is
+# {{ kolla_ironic_pxe_append_params + inspector_extra_kernel_options }}, so
+# that IPA is booted with the same parameters as for managed inspection.
+inspector_unmanaged_kernel_options: >
+  {{ (kolla_ironic_pxe_append_params | default([], true)) +
+     (inspector_extra_kernel_options.split()
+      if inspector_extra_kernel_options is string
+      else inspector_extra_kernel_options | default([], true)) }}
 
 # URL of Ironic Python Agent (IPA) kernel image.
 inspector_ipa_kernel_upstream_url: "{{ ipa_kernel_upstream_url }}"
