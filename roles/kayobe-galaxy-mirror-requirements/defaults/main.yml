@@ -3,8 +3,5 @@ kayobe_galaxy_mirror_requirements_src_dir:
 kayobe_galaxy_mirror_requirements_branch:
 kayobe_galaxy_mirror_requirements_src_path:
 kayobe_galaxy_mirror_requirements_dest_path:
-# Galaxy server URL to use for collections sourced from the public Galaxy
-# server.
-kayobe_galaxy_mirror_requirements_url: "https://{{ zuul_site_mirror_fqdn }}:4448/api/"
-# Pattern matching the sources to replace.
+# Pattern matching the sources to remove.
 kayobe_galaxy_mirror_requirements_upstream_pattern: '^https?://galaxy\.ansible\.com'
