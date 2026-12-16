@@ -1,0 +1,9 @@
+---
+upgrade:
+  - |
+    The default value of ``chrony_ntp_servers`` no longer sets the
+    ``minpoll 8`` option. The chrony default minimum polling interval of 64
+    seconds is now used, which allows the clock to converge more quickly after
+    chronyd is restarted, for example when ``ntp_force_sync`` is enabled. To
+    keep the previous behaviour, set ``chrony_ntp_servers`` in
+    ``${KAYOBE_CONFIG_PATH}/time.yml``.
