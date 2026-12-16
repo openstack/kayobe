@@ -143,6 +143,11 @@ def galaxy_collection_install(requirements_file, collections_path,
     cmd = ["ansible-galaxy", "collection", "install"]
     cmd += ["--collections-path", collections_path]
     cmd += ["--requirements-file", requirements_file]
+    # NOTE(wszumski): Do not use the ansible-galaxy response cache. A failed
+    # request to one Galaxy server can leave an entry without results in the
+    # cache. The entry is saved and makes later lookups on that server fail
+    # for up to a day.
+    cmd += ["--no-cache"]
     env_defaults = {
         # NOTE(wszumski): Allow overriding of ansible builtin collections in
         # kayobe requirements.yml.
