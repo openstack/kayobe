@@ -1,0 +1,8 @@
+---
+deprecations:
+  - |
+    Setting the ``kolla_ironic_provisioning_network``,
+    ``kolla_ironic_cleaning_network`` and ``kolla_ironic_inspection_network``
+    variables is deprecated in favour of the ``neutron_network_name``
+    network attribute. Support for overriding these variables will be
+    removed in the K* (2028.1) release.

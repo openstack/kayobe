@@ -1234,14 +1234,23 @@ To register a network called ``example`` in Neutron as
 
    example_neutron_network_name: baremetal-provisioning
 
-The Neutron network names may also be set using the
-``kolla_ironic_provisioning_network``, ``kolla_ironic_cleaning_network`` and
-``kolla_ironic_inspection_network`` variables in
-``${KAYOBE_CONFIG_PATH}/ironic.yml``. These variables take precedence over the
-``neutron_network_name`` network attribute. If they are overridden, ensure that
-they use the same name where they refer to the same Kayobe network, otherwise
-Neutron will reject the registration of a second network on the same network
-segment.
+To use the provisioning network for managed inspection, while using a
+separate inspection network for unmanaged inspection, set the
+``neutron_network_name`` attribute of the inspection network to the name of
+the provisioning network. The network is registered once, using the
+configuration of the provisioning network.
+
+.. note::
+
+   The Neutron network names may also be set using the
+   ``kolla_ironic_provisioning_network``, ``kolla_ironic_cleaning_network`` and
+   ``kolla_ironic_inspection_network`` variables in
+   ``${KAYOBE_CONFIG_PATH}/ironic.yml``. This is deprecated, and will not be
+   supported from the K* (2028.1) release. These variables take precedence
+   over the ``neutron_network_name`` network attribute. If they are
+   overridden, ensure that they use the same name where they refer to the same
+   Kayobe network, otherwise Neutron will reject the registration of a second
+   network on the same network segment.
 
 Neutron Networking
 ==================

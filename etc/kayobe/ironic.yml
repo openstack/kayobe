@@ -94,16 +94,25 @@
 # Name of the Neutron network to use for cleaning. Default is the
 # neutron_network_name attribute of the cleaning network. Setting this
 # variable takes precedence over the neutron_network_name network attribute.
+# [DEPRECATED] Setting this variable is deprecated in favour of the
+# neutron_network_name network attribute, and will not be supported from the
+# K* (2028.1) release.
 #kolla_ironic_cleaning_network:
 
 # Name of the Neutron network to use for inspection. Default is the
 # neutron_network_name attribute of the inspection network. Setting this
 # variable takes precedence over the neutron_network_name network attribute.
+# [DEPRECATED] Setting this variable is deprecated in favour of the
+# neutron_network_name network attribute, and will not be supported from the
+# K* (2028.1) release.
 #kolla_ironic_inspection_network:
 
 # Name of the Neutron network to use for provisioning. Default is the
 # neutron_network_name attribute of the provisioning network. Setting this
 # variable takes precedence over the neutron_network_name network attribute.
+# [DEPRECATED] Setting this variable is deprecated in favour of the
+# neutron_network_name network attribute, and will not be supported from the
+# K* (2028.1) release.
 #kolla_ironic_provisioning_network:
 
 # Address of the Ironic Python Agent (IPA) NTP server. The default value maps
