@@ -924,8 +924,6 @@ the kayobe defaults for ``chrony_ntp_servers``:
      - server: 0.debian.pool.ntp.org
        options:
          - option: iburst
-         - option: minpoll
-           val: 8
    chrony_maxupdateskew: 150.0
 
 Software RAID
