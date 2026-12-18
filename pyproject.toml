@@ -1,0 +1,351 @@
+[build-system]
+requires = ["pbr>=6.1.1"]
+build-backend = "pbr.build"
+
+[project]
+name = "kayobe"
+description = "Deployment of OpenStack to bare metal using OpenStack kolla and bifrost"
+authors = [
+    {name = "OpenStack", email = "openstack-discuss@lists.openstack.org"},
+]
+readme = {file = "README.rst", content-type = "text/x-rst"}
+license = {text = "Apache-2.0"}
+dynamic = ["version", "dependencies"]
+requires-python = ">=3.12"
+classifiers = [
+    "Environment :: OpenStack",
+    "Intended Audience :: Information Technology",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+
+[project.urls]
+Homepage = "https://docs.openstack.org/kayobe/latest/"
+Repository = "https://opendev.org/openstack/kayobe"
+
+[project.scripts]
+kayobe = "kayobe.cmd.kayobe:main"
+kayobe-vault-password-helper = "kayobe.cmd.kayobe_vault_password_helper:main"
+
+[project.entry-points."kayobe.cli"]
+baremetal_compute_firmware_update = "kayobe.cli.commands:BaremetalComputeFirmwareUpdate"
+baremetal_compute_register = "kayobe.cli.commands:BaremetalComputeRegister"
+baremetal_compute_inspect = "kayobe.cli.commands:BaremetalComputeInspect"
+baremetal_compute_introspection_data_save = "kayobe.cli.commands:BaremetalComputeIntrospectionDataSave"
+baremetal_compute_manage = "kayobe.cli.commands:BaremetalComputeManage"
+baremetal_compute_provide = "kayobe.cli.commands:BaremetalComputeProvide"
+baremetal_compute_rename = "kayobe.cli.commands:BaremetalComputeRename"
+baremetal_compute_update_deployment_image = "kayobe.cli.commands:BaremetalComputeUpdateDeploymentImage"
+baremetal_compute_serial_console_enable = "kayobe.cli.commands:BaremetalComputeSerialConsoleEnable"
+baremetal_compute_serial_console_disable = "kayobe.cli.commands:BaremetalComputeSerialConsoleDisable"
+control_host_bootstrap = "kayobe.cli.commands:ControlHostBootstrap"
+control_host_command_run = "kayobe.cli.commands:ControlHostCommandRun"
+control_host_configure = "kayobe.cli.commands:ControlHostConfigure"
+control_host_package_update = "kayobe.cli.commands:ControlHostPackageUpdate"
+control_host_upgrade = "kayobe.cli.commands:ControlHostUpgrade"
+control_host_service_deploy = "kayobe.cli.commands:ControlHostServiceDeploy"
+control_host_service_destroy = "kayobe.cli.commands:ControlHostServiceDestroy"
+configuration_dump = "kayobe.cli.commands:ConfigurationDump"
+environment_create = "kayobe.cli.commands:EnvironmentCreate"
+inventory = "kayobe.cli.commands:Inventory"
+kolla_ansible_run = "kayobe.cli.commands:KollaAnsibleRun"
+network_connectivity_check = "kayobe.cli.commands:NetworkConnectivityCheck"
+overcloud_bios_raid_configure = "kayobe.cli.commands:OvercloudBIOSRAIDConfigure"
+overcloud_container_image_build = "kayobe.cli.commands:OvercloudContainerImageBuild"
+overcloud_container_image_pull = "kayobe.cli.commands:OvercloudContainerImagePull"
+overcloud_database_backup = "kayobe.cli.commands:OvercloudDatabaseBackup"
+overcloud_database_recover = "kayobe.cli.commands:OvercloudDatabaseRecover"
+overcloud_deployment_image_build = "kayobe.cli.commands:OvercloudDeploymentImageBuild"
+overcloud_deprovision = "kayobe.cli.commands:OvercloudDeprovision"
+overcloud_facts_gather = "kayobe.cli.commands:OvercloudFactsGather"
+overcloud_firmware_update = "kayobe.cli.commands:OvercloudFirmwareUpdate"
+overcloud_hardware_inspect = "kayobe.cli.commands:OvercloudHardwareInspect"
+overcloud_hardware_register = "kayobe.cli.commands:OvercloudHardwareRegister"
+overcloud_host_configure = "kayobe.cli.commands:OvercloudHostConfigure"
+overcloud_host_image_build = "kayobe.cli.commands:OvercloudHostImageBuild"
+overcloud_host_package_update = "kayobe.cli.commands:OvercloudHostPackageUpdate"
+overcloud_host_command_run = "kayobe.cli.commands:OvercloudHostCommandRun"
+overcloud_host_upgrade = "kayobe.cli.commands:OvercloudHostUpgrade"
+overcloud_introspection_data_save = "kayobe.cli.commands:OvercloudIntrospectionDataSave"
+overcloud_inventory_discover = "kayobe.cli.commands:OvercloudInventoryDiscover"
+overcloud_post_configure = "kayobe.cli.commands:OvercloudPostConfigure"
+overcloud_provision = "kayobe.cli.commands:OvercloudProvision"
+overcloud_service_configuration_save = "kayobe.cli.commands:OvercloudServiceConfigurationSave"
+overcloud_service_configuration_generate = "kayobe.cli.commands:OvercloudServiceConfigurationGenerate"
+overcloud_service_configuration_validate = "kayobe.cli.commands:OvercloudServiceConfigurationValidate"
+overcloud_service_deploy = "kayobe.cli.commands:OvercloudServiceDeploy"
+overcloud_service_deploy_containers = "kayobe.cli.commands:OvercloudServiceDeployContainers"
+overcloud_service_destroy = "kayobe.cli.commands:OvercloudServiceDestroy"
+overcloud_service_passwords_view = "kayobe.cli.commands:OvercloudServicePasswordsView"
+overcloud_service_prechecks = "kayobe.cli.commands:OvercloudServicePrechecks"
+overcloud_service_reconfigure = "kayobe.cli.commands:OvercloudServiceReconfigure"
+overcloud_service_stop = "kayobe.cli.commands:OvercloudServiceStop"
+overcloud_service_upgrade = "kayobe.cli.commands:OvercloudServiceUpgrade"
+physical_network_configure = "kayobe.cli.commands:PhysicalNetworkConfigure"
+playbook_run = "kayobe.cli.commands:PlaybookRun"
+seed_container_image_build = "kayobe.cli.commands:SeedContainerImageBuild"
+seed_deployment_image_build = "kayobe.cli.commands:SeedDeploymentImageBuild"
+seed_host_configure = "kayobe.cli.commands:SeedHostConfigure"
+seed_host_package_update = "kayobe.cli.commands:SeedHostPackageUpdate"
+seed_host_command_run = "kayobe.cli.commands:SeedHostCommandRun"
+seed_host_upgrade = "kayobe.cli.commands:SeedHostUpgrade"
+seed_hypervisor_host_configure = "kayobe.cli.commands:SeedHypervisorHostConfigure"
+seed_hypervisor_host_command_run = "kayobe.cli.commands:SeedHypervisorHostCommandRun"
+seed_hypervisor_host_package_update = "kayobe.cli.commands:SeedHypervisorHostPackageUpdate"
+seed_hypervisor_host_upgrade = "kayobe.cli.commands:SeedHypervisorHostUpgrade"
+seed_service_deploy = "kayobe.cli.commands:SeedServiceDeploy"
+seed_service_destroy = "kayobe.cli.commands:SeedServiceDestroy"
+seed_service_upgrade = "kayobe.cli.commands:SeedServiceUpgrade"
+seed_vm_deprovision = "kayobe.cli.commands:SeedVMDeprovision"
+seed_vm_provision = "kayobe.cli.commands:SeedVMProvision"
+infra_vm_deprovision = "kayobe.cli.commands:InfraVMDeprovision"
+infra_vm_provision = "kayobe.cli.commands:InfraVMProvision"
+infra_vm_host_configure = "kayobe.cli.commands:InfraVMHostConfigure"
+infra_vm_host_upgrade = "kayobe.cli.commands:InfraVMHostUpgrade"
+infra_vm_host_command_run = "kayobe.cli.commands:InfraVMHostCommandRun"
+infra_vm_host_package_update = "kayobe.cli.commands:InfraVMHostPackageUpdate"
+infra_vm_service_deploy = "kayobe.cli.commands:InfraVMServiceDeploy"
+infra_vm_service_destroy = "kayobe.cli.commands:InfraVMServiceDestroy"
+
+[project.entry-points."kayobe.cli.baremetal_compute_firmware_update"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.baremetal_compute_register"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.baremetal_compute_inspect"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.baremetal_compute_introspection_data_save"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.baremetal_compute_manage"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.baremetal_compute_provide"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.baremetal_compute_rename"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.baremetal_compute_update_deployment_image"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.baremetal_compute_serial_console_enable"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.baremetal_compute_serial_console_disable"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.control_host_bootstrap"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.control_host_command_run"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.control_host_configure"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.control_host_package_update"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.control_host_upgrade"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.control_host_service_deploy"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.control_host_service_destroy"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.configuration_dump"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.environment_create"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.kolla_ansible_run"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.network_connectivity_check"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.overcloud_bios_raid_configure"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.overcloud_container_image_build"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.overcloud_container_image_pull"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.overcloud_database_backup"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.overcloud_database_recover"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.overcloud_deployment_image_build"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.overcloud_deprovision"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.overcloud_facts_gather"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.overcloud_firmware_update"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.overcloud_hardware_inspect"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.overcloud_hardware_register"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.overcloud_host_configure"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.overcloud_host_image_build"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.overcloud_host_package_update"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.overcloud_host_command_run"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.overcloud_host_upgrade"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.overcloud_introspection_data_save"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.overcloud_inventory_discover"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.overcloud_post_configure"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.overcloud_provision"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.overcloud_service_configuration_save"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.overcloud_service_configuration_generate"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.overcloud_service_configuration_validate"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.overcloud_service_deploy"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.overcloud_service_deploy_containers"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.overcloud_service_destroy"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.overcloud_service_prechecks"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.overcloud_service_reconfigure"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.overcloud_service_stop"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.overcloud_service_upgrade"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.overcloud_service_passwords_view"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.physical_network_configure"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.playbook_run"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.seed_container_image_build"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.seed_deployment_image_build"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.seed_host_configure"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.seed_host_package_update"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.seed_host_command_run"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.seed_host_upgrade"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.seed_hypervisor_host_configure"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.seed_hypervisor_host_command_run"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.seed_hypervisor_host_package_update"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.seed_hypervisor_host_upgrade"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.seed_service_deploy"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.seed_service_destroy"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.seed_service_upgrade"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.seed_vm_deprovision"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.seed_vm_provision"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.infra_vm_deprovision"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.infra_vm_provision"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.infra_vm_host_configure"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.infra_vm_host_upgrade"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.infra_vm_host_command_run"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.infra_vm_host_package_update"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.infra_vm_service_deploy"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[project.entry-points."kayobe.cli.infra_vm_service_destroy"]
+hooks = "kayobe.cli.commands:HookDispatcher"
+
+[tool.setuptools]
+packages = [
+    "kayobe"
+]

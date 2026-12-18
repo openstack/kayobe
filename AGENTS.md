@@ -31,7 +31,7 @@ When changing behavior, prefer to preserve the existing split between code, defa
 - Follow existing Cliff command patterns in `kayobe/cli/commands.py`:
   - mixins provide shared parser and execution behavior
   - command classes implement `get_parser()` and `take_action()` or `run()` consistently with nearby code
-  - CLI naming is driven by `setup.cfg` entry points
+  - CLI naming is driven by `pyproject.toml` entry points
 
 ### Ansible
 
@@ -126,7 +126,7 @@ For Python changes, run `tox -e pep8` as a mandatory local style check when the 
 - `README.rst`
 - `HACKING.rst`
 - `CONTRIBUTING.rst`
-- `setup.cfg`
+- `pyproject.toml`
 - `tox.ini`
 - `kayobe/cli/commands.py`
 - `ansible/inventory/group_vars/all/`
