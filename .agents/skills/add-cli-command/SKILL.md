@@ -1,6 +1,6 @@
 ---
 name: add-cli-command
-description: "Add a new Kayobe CLI command end-to-end. Use when: adding a CLI subcommand, creating a new kayobe command, wiring up a playbook to the CLI. Touches commands.py, setup.cfg, playbook, and unit test."
+description: "Add a new Kayobe CLI command end-to-end. Use when: adding a CLI subcommand, creating a new kayobe command, wiring up a playbook to the CLI. Touches commands.py, pyproject.toml, playbook, and unit test."
 ---
 
 # Add a Kayobe CLI Command
@@ -64,17 +64,17 @@ Key helpers:
 - Use `extra_vars={}` for runtime overrides
 - Use `tags=` and `check=False` when needed
 
-### 2. Register entry points in `setup.cfg`
+### 2. Register entry points in `pyproject.toml`
 
 Add **two** entries:
 
-```ini
-# Under [entry_points] > kayobe.cli=
-my_new_command = kayobe.cli.commands:MyNewCommand
+```toml
+# Under [project.entry-points."kayobe.cli"]
+my_new_command = "kayobe.cli.commands:MyNewCommand"
 
-# Under kayobe.cli.my_new_command =
-kayobe.cli.my_new_command =
-    hooks = kayobe.cli.commands:HookDispatcher
+# New table for the hook dispatcher
+[project.entry-points."kayobe.cli.my_new_command"]
+hooks = "kayobe.cli.commands:HookDispatcher"
 ```
 
 The entry point name uses underscores and maps to the CLI as `kayobe my new command`.
@@ -138,7 +138,7 @@ tox -e pep8   # style checks pass
 ## Checklist
 
 - [ ] Command class in `kayobe/cli/commands.py` with correct mixins
-- [ ] Two `setup.cfg` entry points (command + hook dispatcher)
+- [ ] Two `pyproject.toml` entry points (command + hook dispatcher)
 - [ ] Ansible playbook in `ansible/` (kebab-case)
 - [ ] Unit test in `kayobe/tests/unit/cli/test_commands.py`
 - [ ] Release note via reno

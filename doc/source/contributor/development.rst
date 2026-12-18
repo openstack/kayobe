@@ -13,8 +13,8 @@ CLI
 
 The Command Line Interface (CLI) is built using the `cliff
 <https://pypi.org/project/cliff/>`__ library. Commands are exposed as Python
-entry points in `setup.cfg
-<https://opendev.org/openstack/kayobe/src/branch/master/setup.cfg>`__. These
+entry points in `pyproject.toml
+<https://opendev.org/openstack/kayobe/src/branch/master/pyproject.toml>`__. These
 entry points map to classes in `kayobe/cli/commands.py
 <https://opendev.org/openstack/kayobe/src/branch/master/kayobe/cli/commands.py>`__.
 The helper modules `kayobe/ansible.py
