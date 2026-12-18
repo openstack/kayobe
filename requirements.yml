@@ -14,7 +14,7 @@ collections:
   - name: dellemc.enterprise_sonic
     version: 4.1.0
   - name: dellemc.openmanage
-    version: 11.0.0
+    version: 11.0.1
   - name: dellemc.os6
     version: 1.0.7
   - name: dellemc.os9
