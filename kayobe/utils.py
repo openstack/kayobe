@@ -383,6 +383,12 @@ class EnvironmentFinder(object):
     def _read_metadata(path):
         if os.path.exists(path) and os.path.isfile(path):
             metadata = read_yaml_file(path)
+            # An empty file has no dependencies.
+            if metadata is None:
+                return {}
+            if not isinstance(metadata, dict):
+                raise exception.Error("%s: must be a dictionary, such as "
+                                      "'dependencies: []'" % path)
             return metadata
         return {}
 

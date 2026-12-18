@@ -1,0 +1,7 @@
+---
+fixes:
+  - |
+    Fixes an error when an environment's ``.kayobe-environment`` file is
+    empty. Such an environment now has no dependencies, as when the file is
+    missing. A ``.kayobe-environment`` file that is not a dictionary now
+    gives a clear error.
