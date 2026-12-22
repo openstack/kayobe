@@ -13,6 +13,13 @@ platforms:
     network_mode: host
 provisioner:
   name: ansible
+  inventory:
+    group_vars:
+      all:
+        # Enable services whose role templates render to only comments when
+        # no extra configuration is provided. These files should be absent.
+        kolla_enable_multipathd: true
+        kolla_enable_nova: true
   lint:
     name: ansible-lint
 scenario:

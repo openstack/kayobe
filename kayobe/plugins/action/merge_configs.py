@@ -28,6 +28,8 @@ from ansible.template import trust_as_template
 
 from io import StringIO
 
+from kayobe.plugins.action import empty_config
+
 from oslo_config import iniparser
 
 
@@ -55,6 +57,13 @@ options:
     description:
       - Whether whitespace characters should be used around equal signs
     default: True
+    required: False
+    type: bool
+  remove_if_empty:
+    description:
+      - If the merged config is empty or contains only comments, do not
+        write it, and remove any existing file at the destination.
+    default: False
     required: False
     type: bool
 author: Sam Yaple
@@ -183,6 +192,7 @@ class ActionModule(action.ActionBase):
 
         sources = self._task.args.get('sources', None)
         whitespace = self._task.args.get('whitespace', True)
+        remove_if_empty = empty_config.get_remove_if_empty(self._task.args)
 
         if not isinstance(sources, list):
             sources = [sources]
@@ -199,6 +209,11 @@ class ActionModule(action.ActionBase):
         full_source = fakefile.getvalue()
         fakefile.close()
 
+        if remove_if_empty and empty_config.is_empty(full_source):
+            dest = self._task.args.get('dest')
+            result.update(empty_config.remove_dest(self, dest, task_vars))
+            return result
+
         local_tempdir = tempfile.mkdtemp(dir=constants.DEFAULT_LOCAL_TMP)
 
         try:
@@ -209,6 +224,7 @@ class ActionModule(action.ActionBase):
             new_task = self._task.copy()
             new_task.args.pop('sources', None)
             new_task.args.pop('whitespace', None)
+            new_task.args.pop(empty_config.ARG, None)
 
             new_task.args.update(
                 dict(

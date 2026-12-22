@@ -55,6 +55,10 @@
 # an 'extra' config directory, and passing these through to kolla-ansible. We
 # look for matching files in the source directory to template, and also remove
 # any unexpected files from the destination, to support removal of files.
+# Except when using the copy strategy, generated files that are empty or contain
+# only comments are not written, and any existing file at the destination is
+# removed. This avoids overriding kolla-ansible's own configuration with an
+# empty file.
 
 - name: Collect details about custom config
   kolla_custom_config_info:
@@ -83,7 +87,8 @@
       src: "{{ item.src }}"
       dest: "{{ item.dest }}"
       mode: 0640
-  template: "{{ params | combine(item.params) }}"
+      remove_if_empty: true
+  template_content: "{{ params | combine(item.params) }}"
   with_items: "{{ kolla_custom_config_info.template }}"
 
 - name: "Ensure extra configuration files exist (strategy: copy)"
@@ -102,6 +107,7 @@
       sources: "{{ item.sources }}"
       dest: "{{ item.dest }}"
       mode: 0640
+      remove_if_empty: true
   merge_configs: "{{ params | combine(item.params) }}"
   with_items: "{{ kolla_custom_config_info.merge_configs }}"
 
@@ -111,6 +117,7 @@
       sources: "{{ item.sources }}"
       dest: "{{ item.dest }}"
       mode: 0640
+      remove_if_empty: true
   merge_yaml: "{{ params | combine(item.params) }}"
   with_items: "{{ kolla_custom_config_info.merge_yaml }}"
 
@@ -126,6 +133,7 @@
       dest: "{{ item.dest }}"
       mode: 0640
       lstrip_blocks: true
+      remove_if_empty: true
   template_content: "{{ params | combine(item.params) }}"
   with_items: "{{ kolla_custom_config_info.concat }}"
 
