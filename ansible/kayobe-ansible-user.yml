@@ -101,6 +101,7 @@
         content: "{{ kayobe_ansible_user }} ALL=(ALL) NOPASSWD: ALL"
         dest: "/etc/sudoers.d/kayobe-ansible-user"
         mode: 0440
+        validate: /usr/sbin/visudo -csf %s
       become: True
 
 - name: Verify that the Kayobe Ansible user account is accessible
