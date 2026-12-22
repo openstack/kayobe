@@ -151,6 +151,20 @@ Upon successful completion of this script, the control plane will be active.
    test images. This is due to the fact that the Kolla images used are from the
    quay.io/openstack.kolla namespace, which are meant for testing purposes only.
 
+.. note::
+
+   By default, container images are pulled rather than built. To build them
+   instead, set ``KAYOBE_OVERCLOUD_CONTAINER_IMAGE_BUILD=1``. Images are
+   built on hosts in the ``container-image-builders`` group, which contains
+   only the seed by default. If there is no seed, edit
+   ``config/src/kayobe-config/etc/kayobe/inventory/groups`` to use the
+   controllers instead:
+
+   .. code-block:: ini
+
+      [container-image-builders:children]
+      controllers
+
 Testing
 -------
 

@@ -19,6 +19,7 @@
 
 # Whether to build container images for the overcloud services. If 0, they will
 # be pulled.
+# NOTE: Images are built on the container-image-builders group (default: seed).
 #export KAYOBE_OVERCLOUD_CONTAINER_IMAGE_BUILD=0
 
 # Additional arguments to pass to kayobe commands.
