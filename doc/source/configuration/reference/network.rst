@@ -559,6 +559,17 @@ The following attributes are supported:
 
 ``interface``
     The name of the network interface attached to the network.
+``type``
+    Network interface type. This is useful when the interface type should be
+    set explicitly, for example for Infiniband interfaces.
+
+    .. note::
+
+         This is supported by the ``nmstate`` network engine, and by the
+         ``default`` network engine on Red Hat family hosts via
+         ``MichaelRigart.interfaces``.
+         On Ubuntu (``systemd-networkd``), setting ``type: infiniband`` is
+         unnecessary and unsupported.
 ``parent``
     The name of the parent interface, when configuring a VLAN interface using
     ``systemd-networkd`` syntax.
@@ -682,6 +693,19 @@ To configure a network called ``example`` with an Ethernet interface on
    :caption: ``inventory/group_vars/<group>/network-interfaces``
 
    example_interface: eth0
+
+To configure a network called ``example`` with an Infiniband interface type:
+
+.. note::
+
+    This is not required on Ubuntu, where ``systemd-networkd`` does not need
+    ``example_type: infiniband`` for interface matching and configuration.
+
+.. code-block:: yaml
+    :caption: ``inventory/group_vars/<group>/network-interfaces``
+
+    example_interface: ib0
+    example_type: infiniband
 
 Advanced: Configuring (Renaming) Ethernet Interfaces System Name
 ----------------------------------------------------------------
