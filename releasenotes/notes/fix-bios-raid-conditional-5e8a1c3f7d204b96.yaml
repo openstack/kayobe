@@ -1,0 +1,6 @@
+---
+fixes:
+  - |
+    Fixes ``kayobe overcloud bios raid configure`` failing with ``Conditionals
+    must have a boolean result``. `LP#2193856
+    <https://launchpad.net/bugs/2193856>`__
