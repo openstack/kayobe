@@ -55,7 +55,8 @@
 # tested code. Changes to this limit should be tested.
 #kolla_ansible_venv_ansible:
 
-# Check if the installed kolla-ansible version is the expected version.
+# Check if the installed kolla-ansible version is the expected version. Only
+# applicable when kolla_ansible_ctl_install_type is 'source'. Default is true.
 #kolla_ansible_version_check_enabled:
 
 # Path to Kolla-ansible configuration directory. Default is $KOLLA_CONFIG_PATH
