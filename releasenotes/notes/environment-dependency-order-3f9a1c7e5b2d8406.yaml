@@ -1,0 +1,28 @@
+---
+fixes:
+  - |
+    Fixes an issue where the precedence of Kayobe environments that do not
+    depend on each other could change from one run to the next.
+upgrade:
+  - |
+    If two Kayobe environments set the same variable, and neither depends on
+    the other, the value used may change. The environment listed later in
+    ``dependencies`` in ``.kayobe-environment`` now takes precedence.
+
+    For example, ``C`` depends on ``A`` and ``B``, in that order, and ``A``
+    depends on ``X``::
+
+          C
+         / \
+        A   B
+        |
+        X
+
+    The order of precedence, from highest to lowest, is::
+
+        Before:  C, A, X, B
+        After:   C, B, A, X
+
+    If ``A`` and ``B`` set the same variable, the value from ``B`` is now used
+    instead of the value from ``A``. To keep the previous order in this
+    example, list ``B`` before ``A``.

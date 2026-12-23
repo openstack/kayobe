@@ -453,10 +453,31 @@ configuration that can be shared across multiple environments. For example:
 
 In this case, each environment dependency could provide the configuration
 necessary for one or more features. The mixin environments do not necessarily
-need to define any dependencies between them, however Kayobe will perform a
-topological sort to determine a suitable precedence. Care should be taken to
-make sure that environments without an explicit ordering do not modify the same
-variables.
+need to define any dependencies between them. Precedence follows two rules:
+
+* An environment takes precedence over its dependencies.
+* If neither of two environments depends on the other, the one listed later in
+  ``dependencies`` takes precedence.
+
+In the example above, ``environment-A`` has the highest precedence, followed by
+``environment-mixin-3``, ``environment-mixin-2`` and ``environment-mixin-1``.
+
+Dependencies can also have their own dependencies. For example, C depends on A
+and B, in that order, and A depends on X:
+
+.. code-block:: text
+
+     C
+    / \
+   A   B
+   |
+   X
+
+B is listed after A, so it takes precedence over both A and X:
+
+.. code-block:: text
+
+   C -> B -> A -> X
 
 Final Considerations
 --------------------
