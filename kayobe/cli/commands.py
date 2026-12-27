@@ -288,6 +288,11 @@ class ControlHostBootstrap(KayobeAnsibleMixin, KollaAnsibleMixin, VaultMixin,
             help=("only install dependencies "
                   "(default from KAYOBE_INSTALL_ONLY env var)"),
         )
+        install_group.add_argument(
+            "--use-galaxy-requirements",
+            action='store_true',
+            help=("use requirements from Ansible Galaxy"),
+        )
         return parser
 
     def take_action(self, parsed_args):
@@ -302,9 +307,13 @@ class ControlHostBootstrap(KayobeAnsibleMixin, KollaAnsibleMixin, VaultMixin,
             self.app.LOG.debug("Skipping dependency and Galaxy installation "
                                "due to --no-install")
         else:
-            ansible.install_galaxy_roles(parsed_args)
-            ansible.install_galaxy_collections(parsed_args)
-
+            if parsed_args.use_galaxy_requirements:
+                ansible.install_galaxy_roles(parsed_args, galaxy_install=True)
+                ansible.install_galaxy_collections(parsed_args,
+                                                   galaxy_install=True)
+            else:
+                ansible.install_galaxy_roles(parsed_args)
+                ansible.install_galaxy_collections(parsed_args)
             playbooks = _build_playbook_list("install")
             self.run_kayobe_playbooks(parsed_args, playbooks,
                                       ignore_limit=True)
@@ -446,6 +455,15 @@ class ControlHostUpgrade(KayobeAnsibleMixin, VaultMixin, Command):
     * Generates an SSH key for the Ansible control host, if one does not exist.
     * Updates kolla-ansible on the Ansible control host.
     """
+    def get_parser(self, prog_name):
+        parser = super(ControlHostUpgrade, self).get_parser(prog_name)
+        group = parser.add_argument_group("Host Upgrade")
+        group.add_argument(
+            "--use-galaxy-requirements",
+            action='store_true',
+            help=("use requirements from Ansible Galaxy"),
+        )
+        return parser
 
     def take_action(self, parsed_args):
         self.app.LOG.debug("Upgrading Kayobe Ansible control host")
@@ -453,8 +471,14 @@ class ControlHostUpgrade(KayobeAnsibleMixin, VaultMixin, Command):
         # ones, just in case a custom role dependency includes any.
         ansible.prune_galaxy_roles(parsed_args)
         # Use force to upgrade roles and collections.
-        ansible.install_galaxy_roles(parsed_args, force=True)
-        ansible.install_galaxy_collections(parsed_args, force=True)
+        if parsed_args.use_galaxy_requirements:
+            ansible.install_galaxy_roles(parsed_args, force=True,
+                                         galaxy_install=True)
+            ansible.install_galaxy_collections(parsed_args, force=True,
+                                               galaxy_install=True)
+        else:
+            ansible.install_galaxy_roles(parsed_args, force=True)
+            ansible.install_galaxy_collections(parsed_args, force=True)
         playbooks = _build_playbook_list("install")
         self.run_kayobe_playbooks(parsed_args, playbooks, ignore_limit=True)
 

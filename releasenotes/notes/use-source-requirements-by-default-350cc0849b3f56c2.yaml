@@ -1,0 +1,5 @@
+---
+upgrade:
+  - |
+    Move to git requirements by default. Operators wishing to continue using
+    Ansible Galaxy requirements should use ``--use-galaxy-requirements``.

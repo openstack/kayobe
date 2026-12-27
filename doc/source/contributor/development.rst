@@ -38,16 +38,21 @@ in `etc/kayobe/*.yml
 <https://opendev.org/openstack/kayobe/src/branch/master/etc/kayobe/>`__.
 A number of custom Jinja filters exist in `ansible/filter_plugins/*.py
 <https://opendev.org/openstack/kayobe/src/branch/master/ansible/filter_plugins>`__.
-Kayobe depends on roles and collections hosted on Ansible Galaxy, and these and
-their version requirements are defined in `requirements.yml
+Kayobe depends on roles and collections are defined in `requirements.yml
 <https://opendev.org/openstack/kayobe/src/branch/master/requirements.yml>`__.
+Ansible Galaxy dependencies are defined in `requirements-galaxy.yml
+<https://opendev.org/openstack/kayobe/src/branch/master/requirements-galaxy.yml>`__.
 
 Ansible Galaxy
 ==============
 
-Kayobe uses a number of Ansible roles and collections hosted on Ansible Galaxy.
-The role dependencies are tracked in ``requirements.yml``, and specify required
-versions. The process for changing a Galaxy role or collection is as follows:
+Kayobe uses a number of Ansible roles and collections installed from git
+repositories tracked in ``requirements.yml``. Ansible Galaxy roles and
+collections are simultaneously tracked in ``requirements-galaxy.yml`` and can
+be installed as an alternative to git sources by specifying
+`--install-galaxy-requirements` when running `kayobe control host bootstrap` or
+`kayobe control host upgrade`. The process for changing a Galaxy role or
+collection is as follows:
 
 #. If required, develop changes for the role or collection. This may be done
    outside of Kayobe, or by modifying the code in place during development. If
@@ -57,8 +62,10 @@ versions. The process for changing a Galaxy role or collection is as follows:
    request.
 #. Request that a tagged release of the role or collection be made, or make one
    if you have the necessary privileges.
+#. Modify the version in ``requirements.yml`` to match the new release of the
+   role or collection pointing at the source repository.
 #. Ensure that automatic imports are configured for the repository using e.g. a
    webhook notification, or perform a manual import of the role on Ansible
    Galaxy.
-#. Modify the version in ``requirements.yml`` to match the new release of the
-   role or collection.
+#. Modify the version in ``requirements-galaxy.yml`` to match the new release
+   of the role or collection when uploaded to Ansible Galaxy.

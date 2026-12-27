@@ -1,92 +1,154 @@
 ---
+# NOTE(holliefae): Ansible cannot parse some GitHub version tags in collections
+# See issue: https://github.com/ansible/ansible/issues/81687
 collections:
   - name: ansible.posix
+    source: https://github.com/ansible-collections/ansible.posix
+    type: git
     version: 2.2.2
   - name: ansible.netcommon
-    version: 8.6.0
+    source: "https://github.com/ansible-collections/ansible.netcommon,v8.6.0"
+    type: git
   - name: ansible.windows
+    source: https://github.com/ansible-collections/ansible.windows
+    type: git
     version: 3.6.1
   - name: ansible.utils
-    version: 6.0.3
-  - name: arista.eos
-    version: 12.1.2
-  - name: alliedtelesis.awplus
-    version: 1.3.0
-  - name: https://opendev.org/openstack/ansible-collection-kolla
+    source: "https://github.com/ansible-collections/ansible.utils,v6.0.3"
     type: git
-    version: master
+  - name: arista.eos
+    source: "https://github.com/ansible-collections/arista.eos,v12.1.2"
+    type: git
+  - name: alliedtelesis.awplus
+    source: "https://github.com/alliedtelesis/ansible_awplus,v1.3.0"
+    type: git
+  - name: openstack.kolla
+    source: "https://opendev.org/openstack/ansible-collection-kolla,master"
+    type: git
   - name: cisco.nxos
-    version: 13.0.0
+    source: "https://github.com/ansible-collections/cisco.nxos,v13.0.0"
+    type: git
   - name: containers.podman
+    source: https://github.com/containers/ansible-podman-collections
+    type: git
     version: 1.20.2
   - name: community.general
+    source: https://github.com/ansible-collections/community.general
+    type: git
     version: 12.6.2
   - name: community.crypto
+    source: https://github.com/ansible-collections/community.crypto
+    type: git
     version: 3.2.2
   - name: community.docker
+    source: https://github.com/ansible-collections/community.docker
+    type: git
     version: 5.4.0
   - name: community.network
+    source: https://github.com/ansible-collections/community.network
+    type: git
     version: 5.1.0
   - name: community.hashi_vault
+    source: https://github.com/ansible-collections/community.hashi_vault
+    type: git
     version: 7.1.0
   - name: community.libvirt
+    source: https://github.com/ansible-collections/community.libvirt
+    type: git
     version: 2.2.0
   - name: community.library_inventory_filtering_v1
+    source: https://github.com/ansible-collections/community.library_inventory_filtering
+    type: git
     version: 1.1.5
   - name: dellemc.enterprise_sonic
+    source: https://github.com/ansible-collections/dellemc.enterprise_sonic
+    type: git
     version: 4.1.0
   - name: dellemc.openmanage
-    version: 11.0.1
+    source: "https://github.com/dell/dellemc-openmanage-ansible-modules,v11.0.1"
+    type: git
   - name: dellemc.os6
-    version: 1.0.7
+    source: "https://github.com/ansible-collections/dellemc.os6,v1.0.7"
+    type: git
   - name: dellemc.os9
-    version: 1.0.4
+    source: "https://github.com/ansible-collections/dellemc.os9,v1.0.4"
+    type: git
   - name: dellemc.os10
-    version: 1.2.7
+    source: "https://github.com/ansible-collections/dellemc.os10,v1.2.7"
+    type: git
   - name: junipernetworks.junos
-    version: 11.1.1
+    source: "https://github.com/Juniper/ansible-junos-stdlib.git#/ansible_collections/junipernetworks/junos,v11.1.1"
+    type: git
+  - name: juniper.device
+    source: "https://github.com/Juniper/ansible-junos-stdlib.git#/ansible_collections/juniper/device,v11.1.1"
+    type: git
   - name: nvidia.nvue
+    source: https://gitlab.com/nvidia-networking/systems-engineering/nvue
+    type: git
     version: 1.2.9
   - name: openstack.cloud
-    version: '>=2.7.0,<3'
+    source: https://opendev.org/openstack/ansible-collections-openstack
+    type: git
+    version: 2.7.0
   - name: stackhpc.linux
-    version: 1.6.4
+    source: "https://github.com/stackhpc/ansible-collection-linux,v1.6.4"
+    type: git
   - name: stackhpc.network
+    source: https://github.com/stackhpc/ansible-collection-network
+    type: git
     version: 1.0.0
   - name: stackhpc.openstack
+    source: https://github.com/stackhpc/ansible-collection-openstack
+    type: git
     version: 0.14.1
 
 roles:
-  - src: ahuffman.resolv
+  - name: ahuffman.resolv
+    src: https://github.com/ahuffman/ansible-resolv
     version: 1.3.2
-  - src: giovtorres.tuned
+  - name: giovtorres.tuned
+    src: https://github.com/giovtorres/ansible-role-tuned
     version: 2.0.2
-  - src: jriguera.configdrive
+  - name: jriguera.configdrive
+    src: https://github.com/jriguera/ansible-role-configdrive
     # There are no versioned releases of this role.
     version: ebf31eee91056a8fcc71a304ff50b014909cf4ca
-  - src: MichaelRigart.interfaces
+  - name: MichaelRigart.interfaces
+    src: https://github.com/michaelrigart/ansible-role-interfaces
     version: v1.18.0
-  - src: mrlesmithjr.chrony
+  - name: mrlesmithjr.chrony
+    src: https://github.com/mrlesmithjr/ansible-chrony
     version: v0.2.0
-  - src: mrlesmithjr.manage_lvm
+  - name: mrlesmithjr.manage_lvm
+    src: https://github.com/mrlesmithjr/ansible-manage-lvm
     version: v0.2.13
-  - src: mrlesmithjr.mdadm
+  - name: mrlesmithjr.mdadm
+    src: https://github.com/mrlesmithjr/ansible-mdadm
     version: v0.1.9
-  - src: robertdebock.fail2ban
+  - name: robertdebock.fail2ban
+    src: https://github.com/robertdebock/ansible-role-fail2ban
     version: 5.0.7
-  - src: singleplatform-eng.users
+  - name: singleplatform-eng.users
+    src: https://github.com/singleplatform-eng/ansible-users
     version: v1.2.6
-  - src: stackhpc.drac
+  - name: stackhpc.drac
+    src: https://github.com/stackhpc/drac
     version: 1.1.6
-  - src: stackhpc.drac-facts
+  - name: stackhpc.drac-facts
+    src: https://github.com/stackhpc/drac-facts
     version: v1.0.1
-  - src: stackhpc.libvirt-host
+  - name: stackhpc.libvirt-host
+    src: https://github.com/stackhpc/ansible-role-libvirt-host
     version: v1.15.1
-  - src: stackhpc.libvirt-vm
+  - name: stackhpc.libvirt-vm
+    src: https://github.com/stackhpc/ansible-role-libvirt-vm
     version: v1.17.4
-  - src: stackhpc.luks
+  - name: stackhpc.luks
+    src: https://github.com/stackhpc/ansible-role-luks
     version: 0.4.4
-  - src: stackhpc.os-ironic-state
+  - name: stackhpc.os-ironic-state
+    src: https://github.com/stackhpc/ansible-role-os-ironic-state
     version: v1.3.1
-  - src: stackhpc.timezone
+  - name: stackhpc.timezone
+    src: https://github.com/stackhpc/ansible-timezone
     version: 1.2.2

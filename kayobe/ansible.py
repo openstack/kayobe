@@ -649,7 +649,7 @@ def _get_galaxy_environment(parsed_args):
     return env
 
 
-def install_galaxy_roles(parsed_args, force=False):
+def install_galaxy_roles(parsed_args, force=False, galaxy_install=False):
     """Install Ansible Galaxy role dependencies.
 
     Installs role dependencies specified in kayobe, and if present, in kayobe
@@ -657,10 +657,14 @@ def install_galaxy_roles(parsed_args, force=False):
 
     :param parsed_args: Parsed command line arguments.
     :param force: Whether to force reinstallation of roles.
+    :param galaxy_install: Whether to install dependencies from Ansible Galaxy.
     """
     env = _get_galaxy_environment(parsed_args)
     LOG.info("Installing galaxy role dependencies from kayobe")
-    requirements = utils.get_data_files_path("requirements.yml")
+    if galaxy_install:
+        requirements = utils.get_data_files_path("requirements-galaxy.yml")
+    else:
+        requirements = utils.get_data_files_path("requirements.yml")
     roles_destination = utils.get_data_files_path('ansible', 'roles')
     utils.galaxy_role_install(requirements, roles_destination, force=force,
                               env=env)
@@ -690,7 +694,7 @@ def install_galaxy_roles(parsed_args, force=False):
                               env=env)
 
 
-def install_galaxy_collections(parsed_args, force=False):
+def install_galaxy_collections(parsed_args, force=False, galaxy_install=False):
     """Install Ansible Galaxy collection dependencies.
 
     Installs collection dependencies specified in kayobe, and if present, in
@@ -698,10 +702,14 @@ def install_galaxy_collections(parsed_args, force=False):
 
     :param parsed_args: Parsed command line arguments.
     :param force: Whether to force reinstallation of roles.
+    :param galaxy_install: Whether to install dependencies from Ansible Galaxy.
     """
     env = _get_galaxy_environment(parsed_args)
     LOG.info("Installing galaxy collection dependencies from kayobe")
-    requirements = utils.get_data_files_path("requirements.yml")
+    if galaxy_install:
+        requirements = utils.get_data_files_path("requirements-galaxy.yml")
+    else:
+        requirements = utils.get_data_files_path("requirements.yml")
     collections_destination = utils.get_data_files_path('ansible',
                                                         'collections')
     utils.galaxy_collection_install(requirements, collections_destination,
