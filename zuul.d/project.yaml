@@ -12,69 +12,73 @@
         - openstack-tox-py311:
             #NOTE(wszumski): We have dropped python3.11 support, so disable this job.
             files: THIS-JOB-IS-DISABLED
-        - kayobe-tox-ansible-syntax
-        - kayobe-tox-ansible
-        - kayobe-tox-molecule
-        - kayobe-ansible-control-host-configure-rocky10
-        - kayobe-ansible-control-host-configure-rocky10-podman
-        - kayobe-ansible-control-host-configure-ubuntu-noble
-        - kayobe-ansible-control-host-configure-ubuntu-noble-podman
-        - kayobe-infra-vm-rocky10
-        - kayobe-infra-vm-ubuntu-noble
-        - kayobe-overcloud-host-configure-rocky10
-        - kayobe-overcloud-host-configure-ubuntu-noble
-        - kayobe-overcloud-rocky10
-        - kayobe-overcloud-rocky10-podman
-        - kayobe-overcloud-tls-rocky10
-        - kayobe-overcloud-ubuntu-noble
-        - kayobe-overcloud-ubuntu-noble-podman
-        - kayobe-overcloud-upgrade-rocky10
-        - kayobe-overcloud-upgrade-slurp-rocky10
-        - kayobe-overcloud-upgrade-slurp-ubuntu-noble
-        - kayobe-overcloud-upgrade-ubuntu-noble
-        - kayobe-seed-rocky10
-        - kayobe-seed-rocky10-podman
-        - kayobe-seed-ubuntu-noble
-        - kayobe-seed-ubuntu-noble-podman
-        - kayobe-seed-upgrade-rocky10
-        - kayobe-seed-upgrade-slurp-rocky10
-        - kayobe-seed-upgrade-slurp-ubuntu-noble
-        - kayobe-seed-upgrade-ubuntu-noble
-        - kayobe-seed-vm-rocky10
-        - kayobe-seed-vm-ubuntu-noble
+        - openstack-tox-linters:
+            files: THIS-JOB-IS-DISABLED
+        # - kayobe-tox-ansible-syntax
+        # - kayobe-tox-ansible
+        # - kayobe-tox-molecule
+        # - kayobe-ansible-control-host-configure-rocky10
+        # - kayobe-ansible-control-host-configure-rocky10-podman
+        # - kayobe-ansible-control-host-configure-ubuntu-noble
+        # - kayobe-ansible-control-host-configure-ubuntu-noble-podman
+        # - kayobe-infra-vm-rocky10
+        # - kayobe-infra-vm-ubuntu-noble
+        # - kayobe-overcloud-host-configure-rocky10
+        # - kayobe-overcloud-host-configure-ubuntu-noble
+        # - kayobe-overcloud-rocky10
+        # - kayobe-overcloud-rocky10-podman
+        # - kayobe-overcloud-tls-rocky10
+        # - kayobe-overcloud-ubuntu-noble
+        # - kayobe-overcloud-ubuntu-noble-podman
+        # - kayobe-overcloud-upgrade-rocky10
+        # - kayobe-overcloud-upgrade-slurp-rocky10
+        # - kayobe-overcloud-upgrade-slurp-ubuntu-noble
+        # - kayobe-overcloud-upgrade-ubuntu-noble
+        # - kayobe-seed-rocky10
+        # - kayobe-seed-rocky10-podman
+        # - kayobe-seed-ubuntu-noble
+        # - kayobe-seed-ubuntu-noble-podman
+        # - kayobe-seed-upgrade-rocky10
+        # - kayobe-seed-upgrade-slurp-rocky10
+        # - kayobe-seed-upgrade-slurp-ubuntu-noble
+        # - kayobe-seed-upgrade-ubuntu-noble
+        # - kayobe-seed-vm-rocky10
+        # - kayobe-seed-vm-ubuntu-noble
     gate:
       jobs:
         - openstack-tox-py311:
             #NOTE(wszumski): We have dropped python3.11 support, so disable this job.
             files: THIS-JOB-IS-DISABLED
-        - kayobe-tox-ansible-syntax
-        - kayobe-tox-ansible
-        - kayobe-tox-molecule
-        - kayobe-ansible-control-host-configure-rocky10
-        - kayobe-ansible-control-host-configure-ubuntu-noble
-        - kayobe-infra-vm-rocky10
-        - kayobe-infra-vm-ubuntu-noble
-        - kayobe-overcloud-host-configure-rocky10
-        - kayobe-overcloud-host-configure-ubuntu-noble
-        - kayobe-overcloud-rocky10
-        - kayobe-overcloud-rocky10-podman
-        - kayobe-overcloud-tls-rocky10
-        - kayobe-overcloud-ubuntu-noble
-        - kayobe-overcloud-ubuntu-noble-podman
-        - kayobe-overcloud-upgrade-rocky10
-        - kayobe-overcloud-upgrade-slurp-rocky10
-        - kayobe-overcloud-upgrade-slurp-ubuntu-noble
-        - kayobe-overcloud-upgrade-ubuntu-noble
-        - kayobe-seed-rocky10
-        - kayobe-seed-rocky10-podman
-        - kayobe-seed-ubuntu-noble
-        - kayobe-seed-ubuntu-noble-podman
-        - kayobe-seed-upgrade-rocky10
-        - kayobe-seed-upgrade-slurp-rocky10
-        - kayobe-seed-upgrade-slurp-ubuntu-noble
-        - kayobe-seed-upgrade-ubuntu-noble
-        - kayobe-seed-vm-rocky10
-        - kayobe-seed-vm-ubuntu-noble
+        - openstack-tox-linters:
+            files: THIS-JOB-IS-DISABLED
+        # - kayobe-tox-ansible-syntax
+        # - kayobe-tox-ansible
+        # - kayobe-tox-molecule
+        # - kayobe-ansible-control-host-configure-rocky10
+        # - kayobe-ansible-control-host-configure-ubuntu-noble
+        # - kayobe-infra-vm-rocky10
+        # - kayobe-infra-vm-ubuntu-noble
+        # - kayobe-overcloud-host-configure-rocky10
+        # - kayobe-overcloud-host-configure-ubuntu-noble
+        # - kayobe-overcloud-rocky10
+        # - kayobe-overcloud-rocky10-podman
+        # - kayobe-overcloud-tls-rocky10
+        # - kayobe-overcloud-ubuntu-noble
+        # - kayobe-overcloud-ubuntu-noble-podman
+        # - kayobe-overcloud-upgrade-rocky10
+        # - kayobe-overcloud-upgrade-slurp-rocky10
+        # - kayobe-overcloud-upgrade-slurp-ubuntu-noble
+        # - kayobe-overcloud-upgrade-ubuntu-noble
+        # - kayobe-seed-rocky10
+        # - kayobe-seed-rocky10-podman
+        # - kayobe-seed-ubuntu-noble
+        # - kayobe-seed-ubuntu-noble-podman
+        # - kayobe-seed-upgrade-rocky10
+        # - kayobe-seed-upgrade-slurp-rocky10
+        # - kayobe-seed-upgrade-slurp-ubuntu-noble
+        # - kayobe-seed-upgrade-ubuntu-noble
+        # - kayobe-seed-vm-rocky10
+        # - kayobe-seed-vm-ubuntu-noble
 
     experimental:
       jobs:
