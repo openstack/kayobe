@@ -1,0 +1,6 @@
+---
+
+fixes:
+  - |
+    Move Kayobe to ansible-core to make it easier to track collection
+    dependencies and be in parity with Kolla-Ansible.
