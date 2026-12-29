@@ -1,7 +1,0 @@
----
-kayobe_galaxy_mirror_requirements_src_dir:
-kayobe_galaxy_mirror_requirements_branch:
-kayobe_galaxy_mirror_requirements_src_path:
-kayobe_galaxy_mirror_requirements_dest_path:
-# Pattern matching the sources to remove.
-kayobe_galaxy_mirror_requirements_upstream_pattern: '^https?://galaxy\.ansible\.com'
