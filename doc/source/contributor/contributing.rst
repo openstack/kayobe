@@ -21,27 +21,9 @@ The source repository for this project can be found at:
 Communication
 ~~~~~~~~~~~~~
 
-Kayobe shares communication channels with Kolla.
-
-IRC Channel
-    ``#openstack-kolla`` (`channel logs`_) on `OFTC <http://oftc.net>`_
-
-Weekly Meetings
-    On Wednesdays in the IRC channel (`meeting information`_)
-
-Mailing list (prefix subjects with ``[kolla]``)
-    http://lists.openstack.org/pipermail/openstack-discuss/
-
-Meeting Agenda
-    https://wiki.openstack.org/wiki/Meetings/Kolla
-
-Whiteboard (etherpad)
-    Keeping track of CI gate status, release status, stable backports,
-    planning and feature development status.
-    https://etherpad.openstack.org/p/KollaWhiteBoard
-
-.. _channel logs: http://eavesdrop.openstack.org/irclogs/%23openstack-kolla/
-.. _meeting information: https://meetings.opendev.org/#Kolla_Team_Meeting
+Kayobe shares its communication channels, weekly meeting and whiteboard with
+Kolla. See the `Kolla contributor guide
+<https://docs.openstack.org/kolla/latest/contributor/contributing.html#communication>`__.
 
 Contacting the Core Team
 ~~~~~~~~~~~~~~~~~~~~~~~~
