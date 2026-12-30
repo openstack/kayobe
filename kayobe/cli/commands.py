@@ -291,7 +291,8 @@ class ControlHostBootstrap(KayobeAnsibleMixin, KollaAnsibleMixin, VaultMixin,
         install_group.add_argument(
             "--use-galaxy-requirements",
             action='store_true',
-            help=("use requirements from Ansible Galaxy"),
+            help=("use requirements from Ansible Galaxy. Can also be set "
+                  "using KAYOBE_USE_GALAXY_REQUIREMENTS=true env var"),
         )
         return parser
 
@@ -461,7 +462,8 @@ class ControlHostUpgrade(KayobeAnsibleMixin, VaultMixin, Command):
         group.add_argument(
             "--use-galaxy-requirements",
             action='store_true',
-            help=("use requirements from Ansible Galaxy"),
+            help=("use requirements from Ansible Galaxy. Can also be set "
+                  "using KAYOBE_USE_GALAXY_REQUIREMENTS=true env var"),
         )
         return parser
 

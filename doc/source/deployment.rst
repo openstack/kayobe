@@ -53,6 +53,27 @@ For example, a container image build may run ``--install-only``, then at
 container runtime execute ``--no-install`` to complete control host bootstrap
 once environment-specific configuration is available.
 
+Installing from Git or Ansible Galaxy
+-------------------------------------
+
+By default, Kayobe's Ansible roles and collections are installed from Git, so
+Ansible Galaxy is not needed. To use Ansible Galaxy instead, set the following
+environment variable, for example in the ``kayobe-env`` file in
+``kayobe-config``::
+
+    $ export KAYOBE_USE_GALAXY_REQUIREMENTS=true
+
+To apply this to an existing control host, run ``kayobe control host upgrade``.
+
+To do this for a single command, use the ``--use-galaxy-requirements`` argument
+of ``kayobe control host bootstrap`` or ``kayobe control host upgrade``.
+
+This does not affect Kolla Ansible's collections, or those in
+``$KAYOBE_CONFIG_PATH/ansible/requirements.yml``.
+
+Managing the Ansible control host
+---------------------------------
+
 Since the Gazpacho 20.0.0 release it is possible to manage the Ansible control
 host's configuration in the same way as other hosts. If using this feature, the
 Ansible control host should be added to the Kayobe inventory in the

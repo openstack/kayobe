@@ -1063,6 +1063,21 @@ key1:
         ])
         mock_mkdirs.assert_called_once_with("/etc/kayobe/ansible/collections")
 
+    def test_galaxy_requirements_env(self):
+        for value, galaxy_install, expected in (
+                (None, False, "requirements.yml"),
+                ("", False, "requirements.yml"),
+                ("false", False, "requirements.yml"),
+                ("true", False, "requirements-galaxy.yml"),
+                ("false", True, "requirements-galaxy.yml")):
+            env = {}
+            if value is not None:
+                env["KAYOBE_USE_GALAXY_REQUIREMENTS"] = value
+            with mock.patch.dict(os.environ, env, clear=True):
+                self.assertEqual(
+                    utils.get_data_files_path(expected),
+                    ansible._get_kayobe_requirements(galaxy_install))
+
     @mock.patch.object(utils, 'galaxy_remove', autospec=True)
     def test_prune_galaxy_roles(self, mock_remove):
         parser = argparse.ArgumentParser()

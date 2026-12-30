@@ -20,6 +20,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import yaml
 
 from ansible.parsing.vault import EncryptedString
 
@@ -33,6 +34,8 @@ DEFAULT_CONFIG_PATH = "/etc/kayobe"
 CONFIG_PATH_ENV = "KAYOBE_CONFIG_PATH"
 
 ENVIRONMENT_ENV = "KAYOBE_ENVIRONMENT"
+
+GALAXY_REQUIREMENTS_ENV = "KAYOBE_USE_GALAXY_REQUIREMENTS"
 
 LOG = logging.getLogger(__name__)
 
@@ -649,6 +652,15 @@ def _get_galaxy_environment(parsed_args):
     return env
 
 
+def _get_kayobe_requirements(galaxy_install):
+    """Return the path to the requirements file for kayobe's dependencies."""
+    if galaxy_install:
+        return utils.get_data_files_path("requirements-galaxy.yml")
+    if yaml.safe_load(os.getenv(GALAXY_REQUIREMENTS_ENV) or "false"):
+        return utils.get_data_files_path("requirements-galaxy.yml")
+    return utils.get_data_files_path("requirements.yml")
+
+
 def install_galaxy_roles(parsed_args, force=False, galaxy_install=False):
     """Install Ansible Galaxy role dependencies.
 
@@ -661,10 +673,7 @@ def install_galaxy_roles(parsed_args, force=False, galaxy_install=False):
     """
     env = _get_galaxy_environment(parsed_args)
     LOG.info("Installing galaxy role dependencies from kayobe")
-    if galaxy_install:
-        requirements = utils.get_data_files_path("requirements-galaxy.yml")
-    else:
-        requirements = utils.get_data_files_path("requirements.yml")
+    requirements = _get_kayobe_requirements(galaxy_install)
     roles_destination = utils.get_data_files_path('ansible', 'roles')
     utils.galaxy_role_install(requirements, roles_destination, force=force,
                               env=env)
@@ -706,10 +715,7 @@ def install_galaxy_collections(parsed_args, force=False, galaxy_install=False):
     """
     env = _get_galaxy_environment(parsed_args)
     LOG.info("Installing galaxy collection dependencies from kayobe")
-    if galaxy_install:
-        requirements = utils.get_data_files_path("requirements-galaxy.yml")
-    else:
-        requirements = utils.get_data_files_path("requirements.yml")
+    requirements = _get_kayobe_requirements(galaxy_install)
     collections_destination = utils.get_data_files_path('ansible',
                                                         'collections')
     utils.galaxy_collection_install(requirements, collections_destination,

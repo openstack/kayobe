@@ -49,9 +49,10 @@ Ansible Galaxy
 Kayobe uses a number of Ansible roles and collections installed from git
 repositories tracked in ``requirements.yml``. Ansible Galaxy roles and
 collections are simultaneously tracked in ``requirements-galaxy.yml`` and can
-be installed as an alternative to git sources by specifying
-`--install-galaxy-requirements` when running `kayobe control host bootstrap` or
-`kayobe control host upgrade`. The process for changing a Galaxy role or
+be installed as an alternative to git sources by setting
+``KAYOBE_USE_GALAXY_REQUIREMENTS=true``, or by specifying
+``--use-galaxy-requirements`` when running ``kayobe control host bootstrap`` or
+``kayobe control host upgrade``. The process for changing a Galaxy role or
 collection is as follows:
 
 #. If required, develop changes for the role or collection. This may be done

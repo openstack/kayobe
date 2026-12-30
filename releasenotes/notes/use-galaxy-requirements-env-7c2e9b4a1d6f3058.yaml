@@ -1,0 +1,6 @@
+---
+features:
+  - |
+    Adds support for the ``KAYOBE_USE_GALAXY_REQUIREMENTS`` environment
+    variable. Set it to ``true`` to install Kayobe's Ansible roles and
+    collections from Ansible Galaxy instead of Git. Default is ``false``.
