@@ -39,6 +39,30 @@ filter plugins, and test plugins, since these are relative to the current
 playbook's directory.  This can be worked around by creating symbolic links to
 the Kayobe repository from the Kayobe configuration.
 
+Delegating tasks
+----------------
+
+Kayobe derives ``ansible_host`` from the inventory hostname for the Ansible
+control host, seed hypervisor, seed, infrastructure VMs and overcloud hosts.
+When using ``delegate_to`` with any of these hosts, resolve the connection
+address explicitly from the ``hostvars`` of the delegated host. For example, to
+delegate a task to the first controller:
+
+.. code-block:: yaml
+
+    - name: Read the controller hostname
+      ansible.builtin.command: hostname
+      changed_when: false
+      delegate_to: "{{ controller_host }}"
+      vars:
+        controller_host: "{{ groups['controllers'] | first }}"
+        ansible_host: >-
+          {{ hostvars[controller_host].ansible_host | default(controller_host) }}
+
+Other variables that depend on the inventory hostname are affected in the same
+way. Use ``hostvars[controller_host].<variable>`` to get the value for the
+delegated host.
+
 Packaging Custom Playbooks With Configuration
 =============================================
 
