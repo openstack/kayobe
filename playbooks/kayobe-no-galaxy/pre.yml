@@ -1,0 +1,25 @@
+---
+# Install Kayobe's requirements from Git, and make Ansible Galaxy unavailable so
+# that the job fails if anything still uses it.
+- hosts: primary
+  tasks:
+    - name: Ensure Kayobe installs requirements from Git
+      lineinfile:
+        path: "{{ kayobe_src_dir }}/dev/config.sh"
+        line: "export KAYOBE_USE_GALAXY_REQUIREMENTS=false"
+
+    - name: Ensure ansible.cfg uses a Galaxy server that does not exist
+      replace:
+        path: "{{ kayobe_config_src_dir }}/etc/kayobe/{{ item }}"
+        regexp: '^url = .*$'
+        replace: 'url = https://galaxy.invalid/'
+      loop:
+        - ansible.cfg
+        - kolla/ansible.cfg
+
+    # This is for anything that does not use the above configuration.
+    - name: Ensure galaxy.ansible.com is not available
+      lineinfile:
+        path: /etc/hosts
+        line: "127.0.0.1 galaxy.ansible.com"
+      become: true

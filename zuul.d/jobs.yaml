@@ -185,6 +185,27 @@
       container_engine: podman
 
 - job:
+    name: kayobe-ansible-control-host-configure-no-galaxy-rocky10
+    parent: kayobe-ansible-control-host-configure-rocky10
+    description: |
+      Tests Ansible control host configuration without Ansible Galaxy.
+
+      Installs requirements from Git, with access to Ansible Galaxy blocked.
+    pre-run: playbooks/kayobe-no-galaxy/pre.yml
+    voting: false
+    files:
+      - ^ansible/install\.yml$
+      - ^ansible/roles/kolla-ansible/
+      - ^dev/functions$
+      - ^kayobe/ansible\.py$
+      - ^kayobe/utils\.py$
+      - ^playbooks/kayobe-base/
+      - ^playbooks/kayobe-no-galaxy/
+      - ^requirements\.txt$
+      - ^requirements\.yml$
+      - ^roles/kayobe-galaxy-requirements/
+
+- job:
     name: kayobe-overcloud-base
     parent: kayobe-base
     description: |

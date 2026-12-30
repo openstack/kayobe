@@ -15,6 +15,7 @@
         - kayobe-tox-ansible-syntax
         - kayobe-tox-ansible
         - kayobe-tox-molecule
+        - kayobe-ansible-control-host-configure-no-galaxy-rocky10
         - kayobe-ansible-control-host-configure-rocky10
         - kayobe-ansible-control-host-configure-rocky10-podman
         - kayobe-ansible-control-host-configure-ubuntu-noble
