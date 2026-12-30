@@ -97,11 +97,15 @@
         content: "{{ ansible_cfg_kolla }}"
         dest: "{{ kayobe_config_src_dir }}/etc/kayobe/kolla/ansible.cfg"
 
-    - name: Update kayobe requirements.yml
+    - name: Update kayobe requirements files
       include_role:
         name: kayobe-galaxy-requirements
       vars:
         kayobe_galaxy_requirements_src_dir: "{{ kayobe_src_dir }}"
+        kayobe_galaxy_requirements_src_path: "{{ item }}"
+      loop:
+        - requirements.yml
+        - requirements-galaxy.yml
 
     - name: Update kolla-ansible requirements.yml
       include_role:
@@ -197,12 +201,20 @@
             content: "{{ ansible_cfg_kolla }}"
             dest: "{{ previous_kayobe_config_src_dir }}/etc/kayobe/kolla/ansible.cfg"
 
-        - name: Update kayobe requirements.yml
+        # NOTE: Older releases only have requirements.yml.
+        - name: Check whether previous kayobe has requirements-galaxy.yml
+          stat:
+            path: "{{ previous_kayobe_src_dir }}/requirements-galaxy.yml"
+          register: previous_requirements_galaxy
+
+        - name: Update kayobe requirements files
           include_role:
             name: kayobe-galaxy-requirements
           vars:
             kayobe_galaxy_requirements_src_dir: "{{ previous_kayobe_src_dir }}"
             kayobe_galaxy_requirements_branch: "stable/{{ previous_release | lower }}"
+            kayobe_galaxy_requirements_src_path: "{{ item }}"
+          loop: "{{ ['requirements.yml'] + (['requirements-galaxy.yml'] if previous_requirements_galaxy.stat.exists else []) }}"
 
         - name: Update kolla-ansible requirements.yml
           include_role:
