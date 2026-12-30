@@ -20,6 +20,6 @@
     # for previous release.
     new_requirement_with_version: "{{ new_requirement | combine(override_version) if kayobe_galaxy_requirements_branch else new_requirement }}"
     new_requirements:
-      collections: "{{ (old_requirements.collections | rejectattr('name', 'search', 'ansible-collection-kolla') | list) + [new_requirement_with_version] }}"
+      collections: "{{ (old_requirements.collections | rejectattr('name', 'search', 'ansible-collection-kolla|^openstack[.]kolla$') | list) + [new_requirement_with_version] }}"
       roles: "{{ old_requirements.roles | default([]) }}"
 
