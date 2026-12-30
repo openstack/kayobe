@@ -288,7 +288,7 @@ class ControlHostBootstrap(KayobeAnsibleMixin, KollaAnsibleMixin, VaultMixin,
             help=("only install dependencies "
                   "(default from KAYOBE_INSTALL_ONLY env var)"),
         )
-        install_group.add_argument(
+        group.add_argument(
             "--use-galaxy-requirements",
             action='store_true',
             help=("use requirements from Ansible Galaxy. Can also be set "

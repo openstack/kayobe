@@ -86,6 +86,14 @@ class TestCase(unittest.TestCase):
             ["--install-only", "--no-install"],
         )
 
+    def test_control_host_bootstrap_install_only_use_galaxy_requirements(self):
+        command = commands.ControlHostBootstrap(TestApp(), [])
+        parser = command.get_parser("test")
+        parsed_args = parser.parse_args(
+            ["--install-only", "--use-galaxy-requirements"])
+        self.assertTrue(parsed_args.install_only)
+        self.assertTrue(parsed_args.use_galaxy_requirements)
+
     @mock.patch.object(ansible, "install_galaxy_roles", autospec=True)
     @mock.patch.object(ansible, "install_galaxy_collections", autospec=True)
     @mock.patch.object(ansible, "passwords_yml_exists", autospec=True)
